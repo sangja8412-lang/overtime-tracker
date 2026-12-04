@@ -18,8 +18,27 @@ enum CommuteAutoRecordStore {
     struct Settings: Codable {
         var autoClockIn: Bool
         var autoClockOut: Bool
+        /// 점심시간대(11:30~13:30)에는 반경을 벗어나도 자동 퇴근을 기록하지 않는다(기본 켜짐).
+        var skipLunchExit: Bool
 
-        static let off = Settings(autoClockIn: false, autoClockOut: false)
+        static let off = Settings(autoClockIn: false, autoClockOut: false, skipLunchExit: true)
+
+        init(autoClockIn: Bool, autoClockOut: Bool, skipLunchExit: Bool = true) {
+            self.autoClockIn = autoClockIn
+            self.autoClockOut = autoClockOut
+            self.skipLunchExit = skipLunchExit
+        }
+
+        // 이전 빌드(1.0 빌드 8)에 저장된 설정에는 skipLunchExit 가 없으므로,
+        // 디코딩이 실패해 설정이 통째로 꺼지지 않도록 기본값을 켜짐으로 둔다.
+        enum CodingKeys: String, CodingKey { case autoClockIn, autoClockOut, skipLunchExit }
+
+        init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            autoClockIn = try container.decodeIfPresent(Bool.self, forKey: .autoClockIn) ?? false
+            autoClockOut = try container.decodeIfPresent(Bool.self, forKey: .autoClockOut) ?? false
+            skipLunchExit = try container.decodeIfPresent(Bool.self, forKey: .skipLunchExit) ?? true
+        }
     }
 
     /// 오늘의 기록 상태(웹에서 저장된 값 + 자동 기록). 덮어쓰기 판단에 쓴다.
@@ -154,7 +173,9 @@ enum CommuteAutoRecordStore {
 
     static func settingsPayload() -> [String: Any] {
         let value = settings
-        return ["autoClockIn": value.autoClockIn, "autoClockOut": value.autoClockOut]
+        return ["autoClockIn": value.autoClockIn,
+                "autoClockOut": value.autoClockOut,
+                "skipLunchExit": value.skipLunchExit]
     }
 
     static func status(now: Date = Date()) -> [String: Any] {
@@ -167,5 +188,22 @@ enum CommuteAutoRecordStore {
             "clockOut": current.clockOut,
             "pending": pending.map { payload($0) }
         ]
+    }
+}
+
+// MARK: - 점심시간대(11:30~13:30)
+
+/// 점심 먹으려고 회사 반경을 잠깐 벗어나는 시간대.
+/// 이 시간대의 지오펜스 이탈은 '퇴근'이 아니므로 자동 퇴근·대기 큐·퇴근 알림을 만들지 않는다.
+/// (설정에서 끄면 예전처럼 이탈 시각 그대로 동작한다.)
+enum CommuteLunchWindow {
+    static let startMinutes = 11 * 60 + 30   // 11:30
+    static let endMinutes = 13 * 60 + 30     // 13:30 (13:30 은 포함하지 않음)
+
+    static func contains(_ date: Date, calendar: Calendar = .current) -> Bool {
+        let parts = calendar.dateComponents([.hour, .minute], from: date)
+        guard let hour = parts.hour, let minute = parts.minute else { return false }
+        let minutes = hour * 60 + minute
+        return minutes >= startMinutes && minutes < endMinutes
     }
 }

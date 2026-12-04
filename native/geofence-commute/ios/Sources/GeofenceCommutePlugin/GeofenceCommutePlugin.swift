@@ -344,7 +344,7 @@ final class CommuteGeofenceManager: NSObject, CLLocationManagerDelegate {
     /// (앱이 백그라운드·종료 상태여도 호출됨).
     /// - witnessedExit: 이번 호출이 '회사를 벗어난 것'을 실제로 목격했는지.
     ///   앱을 처음 켰을 때의 기준선(이미 밖)과 구분한다.
-    private func updateNagState(inside: Bool, witnessedExit: Bool = false, at now: Date = Date()) {
+    private func updateNagState(inside: Bool, witnessedExit: Bool = false, at now: Date = Date(), lunchSkip: Bool = false) {
         let today = CommuteNagPlanner.dayKey(now)
         if inside {
             CommuteNagStore.clearSuppression()
@@ -360,6 +360,8 @@ final class CommuteGeofenceManager: NSObject, CLLocationManagerDelegate {
             // 다시 회사 안이면 '기록 깜빡' 알림은 필요 없다.
             CommuteForgetScheduler.cancelAll(clear: true)
         } else {
+            // 점심시간대 외출은 퇴근이 아니므로 오늘 독촉을 끄거나 깜빡 알림을 예약하지 않는다.
+            if lunchSkip { return }
             CommuteNagStore.suppress(date: today, reason: "geofenceExit")
             // 반경을 벗어나면 기존 야근 독촉 알림은 미리 끈다.
             CommuteNagScheduler.cancelAll()
@@ -382,13 +384,29 @@ final class CommuteGeofenceManager: NSObject, CLLocationManagerDelegate {
         let witnessedExit = !inside && (previous != nil || !baselineIfUnknown)
         // 기준선(첫 확인)은 이동이 아니다. 자동 기록도 남기지 않는다.
         let isTransition = previous == nil ? !baselineIfUnknown : (previous != newState)
-        // 퇴근 독촉: 사무실에 있으면 출근으로 보고 예약하고, 반경을 벗어나면 오늘 독촉은 끈다.
-        updateNagState(inside: inside, witnessedExit: witnessedExit)
-        guard isTransition else { return }
-
         let now = Date()
         let settings = CommuteAutoRecordStore.settings
         let today = CommuteNagPlanner.dayKey(now)
+        // 점심시간대(11:30~13:30)에는 반경을 벗어나도 '퇴근'으로 보지 않는다(설정에서 끄면 예전처럼).
+        let lunchSkip = settings.skipLunchExit && CommuteLunchWindow.contains(now)
+        // 퇴근 독촉: 사무실에 있으면 출근으로 보고 예약하고, 반경을 벗어나면 오늘 독촉은 끈다.
+        updateNagState(inside: inside, witnessedExit: witnessedExit, at: now, lunchSkip: lunchSkip)
+        guard isTransition else { return }
+
+        if lunchSkip {
+            // 점심 먹으러 나갔다 오는 길: 자동 퇴근 기록·대기 큐·'퇴근 기록할까요?'·깜빡 알림 없음.
+            // 다만 반경에 다시 들어왔을 때 아직 출근 기록이 없으면 자동 출근은 그대로 적용한다.
+            if inside, settings.autoClockIn {
+                if let entry = CommuteAutoRecordStore.record(date: today,
+                                                             type: "in",
+                                                             time: CommuteNagPlanner.hhmm(now),
+                                                             at: now) {
+                    announceAutoRecord(entry)
+                    CommuteNagScheduler.refresh()
+                }
+            }
+            return
+        }
 
         if inside, settings.autoClockIn {
             // 자동 출근이 켜져 있으면 '출근 기록할까요?' 대신 자동으로 기록하고 완료만 알린다.
@@ -864,6 +882,7 @@ public class GeofenceCommutePlugin: CAPPlugin, CAPBridgedPlugin {
         var settings = CommuteAutoRecordStore.settings
         if let value = call.getBool("autoClockIn") { settings.autoClockIn = value }
         if let value = call.getBool("autoClockOut") { settings.autoClockOut = value }
+        if let value = call.getBool("skipLunchExit") { settings.skipLunchExit = value }
         CommuteAutoRecordStore.settings = settings
         call.resolve(CommuteAutoRecordStore.status())
     }
