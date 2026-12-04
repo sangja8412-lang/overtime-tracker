@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6efe2">
+<title>지원 · 퇴근했니?</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    background: radial-gradient(ellipse at top, #fff9e9, #f0e6d5 60%);
+    color: #2a2118;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    line-height: 1.66; letter-spacing: -.01em;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 28px 20px calc(52px + env(safe-area-inset-bottom, 0px)); }
+  header { padding-bottom: 16px; border-bottom: 1px solid #e2cda5; margin-bottom: 22px; }
+  h1 { margin: 0 0 6px; font-size: 22px; font-weight: 850; letter-spacing: -.035em; }
+  .sub { margin: 0; font-size: 12.5px; color: #78541c; }
+  h2 { margin: 28px 0 10px; font-size: 15px; font-weight: 800; color: #6b4a12; }
+  h3 { margin: 18px 0 4px; font-size: 13.5px; font-weight: 800; color: #3b3227; }
+  p, li { font-size: 13.5px; color: #3b3227; word-break: keep-all; }
+  ul, ol { margin: 6px 0 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  a { color: #8a5a00; }
+  .box { margin-top: 18px; padding: 14px 15px; border-radius: 14px; background: #fffcf5; border: 1px solid #e2cda5; box-shadow: 0 8px 24px #50381810; }
+  .box p { margin: 0; font-size: 12.5px; }
+  .lead { margin: 0 0 4px; }
+  code { background: #f2e6cb; border-radius: 6px; padding: 1px 5px; font-size: 12px; }
+  footer { margin-top: 34px; padding-top: 14px; border-top: 1px solid #e2cda5; font-size: 11.5px; color: #8b7a63; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>지원 · 도움말</h1>
+    <p class="sub">「퇴근했니?」 — 출퇴근 기록과 야근을 세는 카피바라</p>
+  </header>
+
+  <p class="lead">야근·조기 출근을 자동으로 계산해 주고, 회사 반경을 드나들 때 잠금 화면에서 출퇴근을 물어보는 앱입니다. 기록은 <strong>아이폰 안에만</strong> 저장되고 로그인·광고·결제가 없습니다.</p>
+
+  <h2>자주 묻는 질문</h2>
+
+  <h3>Q. 기록이 서버에 저장되나요?</h3>
+  <p>아니요. 출퇴근 시각·메모·회사 위치·설정은 모두 기기 안에만 저장됩니다. 메인 화면의 <strong>“지금 야근 중인 사람”</strong> 카운터를 위해서만 익명 기기 ID와 ‘근무 중/아님’ 상태·날짜를 Google Firebase에 보냅니다(시각·위치·메모는 보내지 않음). 자세한 내용은 <a href="./privacy.html">개인정보 처리방침</a>.</p>
+
+  <h3>Q. 자동 출퇴근 알림이 오지 않아요.</h3>
+  <ol>
+    <li>설정 탭 → <strong>회사 위치 · 자동 알림</strong>에서 회사 위치(위도·경도)와 감지 반경을 저장하고 <strong>위치 저장 · 감시 시작</strong>을 눌러 주세요. <strong>현재 위치로 저장</strong>을 쓰면 회사에 있을 때 한 번에 채울 수 있어요.</li>
+    <li>아이폰 설정 → 퇴근했니? → 위치를 <strong>항상 허용</strong>, 알림을 허용으로 바꿔 주세요.</li>
+    <li>알림은 반경에 들어오거나 나간 <strong>그 순간</strong> 울립니다. 이미 회사 안에 있을 때 앱을 설치했다면 한 번 나갔다 들어와야 시험해 볼 수 있어요.</li>
+    <li>아이폰 설정 → 퇴근했니? → <strong>백그라운드 앱 새로 고침</strong>을 켜 두면 더 안정적입니다.</li>
+    <li>설정 탭의 <strong>출근 알림 테스트</strong>·<strong>퇴근 알림 테스트</strong>로 알림 자체가 오는지 먼저 확인해 보세요(5초 뒤 도착).</li>
+  </ol>
+
+  <h3>Q. 자동으로 기록되게 하고 싶어요.</h3>
+  <p>설정 탭 → <strong>자동 출퇴근 기록</strong>에서 ‘반경 진입 시 자동 출근 기록’·‘반경 이탈 시 자동 퇴근 기록’을 켜 주세요(기본은 꺼짐). 이미 있는 기록은 바뀌지 않으며, 점심시간대(기본 11:30~13:30)에는 자동 퇴근을 하지 않습니다. 시간은 직접 바꿀 수 있어요.</p>
+
+  <h3>Q. 퇴근을 잘못 찍었어요.</h3>
+  <p>근무 기록 탭에서 그 날짜를 열고 <strong>퇴근 취소</strong>를 누르면 퇴근 시간만 지워집니다(출근 시간·메모는 유지). 기록을 통째로 지우려면 <strong>삭제</strong>를 누르세요.</p>
+
+  <h3>Q. 기록을 백업하거나 엑셀로 보내고 싶어요.</h3>
+  <p>근무 기록 탭 아래 <strong>엑셀로 보내기</strong>에서 기간을 고른 뒤 <strong>엑셀 붙여넣기용 복사</strong>·<strong>공유하기</strong>·<strong>CSV 저장</strong>·<strong>JSON 백업</strong>을 쓸 수 있습니다. 예전 웹앱에서 CSV로 저장한 기록은 설정 탭 → <strong>기존 기록 가져오기</strong>로 불러올 수 있어요.</p>
+
+  <h3>Q. 홈 화면·잠금 화면 위젯은 어떻게 추가하나요?</h3>
+  <p>홈 화면을 길게 눌러 흔들리면 왼쪽 위 <strong>+</strong>(또는 편집) → <strong>위젯 추가</strong> → 목록에서 <strong>퇴근했니?</strong> → 원하는 크기를 골라 추가하세요. 잠금 화면은 잠금 화면을 길게 눌러 <strong>사용자화</strong> → <strong>잠금 화면</strong> → 시계 아래 위젯 칸 → <strong>퇴근했니?</strong> 순서로 넣을 수 있습니다. 목록에 앱이 안 보이면 앱을 한 번 열었다가 다시 시도해 주세요.</p>
+
+  <h3>Q. 야근 영수증의 치킨·커피 개수가 이상해요.</h3>
+  <p>설정 탭 → <strong>야근 영수증 · 환산 기준</strong>에서 시급 또는 월급, 야근 배율(1.0·1.5·2.0배), 치킨·아메리카노 가격을 직접 정할 수 있습니다. 월급 기준은 월 209시간으로 나눠 시급을 계산합니다.</p>
+
+  <h3>Q. “지금 야근 중인 사람”이 ‘연결 안 됨’으로 보여요.</h3>
+  <p>카운터는 인터넷이 필요합니다. 잠시 뒤 다시 열면 자동으로 재시도하며, 연결되지 않아도 기록·달력·영수증 등 다른 기능은 모두 그대로 쓸 수 있습니다.</p>
+
+  <h3>Q. 알림을 끄고 싶어요.</h3>
+  <p>설정 탭에서 <strong>퇴근 독촉 알림 받기</strong>를 끄거나, <strong>회사 위치 · 자동 알림</strong>의 <strong>감시 중지</strong>를 누르면 됩니다. 알림 테스트는 필요할 때만 쓰세요.</p>
+
+  <h2>문의</h2>
+  <div class="box">
+    <p>버그·건의·개인정보 관련 문의: <a href="mailto:sangja8412@gmail.com">sangja8412@gmail.com</a><br>
+    어떤 아이폰(iOS 버전)에서 무엇을 하다가 생겼는지 함께 적어 주시면 빠르게 확인할 수 있어요. 보통 2~3일 안에 답장드립니다.</p>
+  </div>
+
+  <footer>
+    개발자 이겨레 · 「퇴근했니?」 1.0<br>
+    <a href="./privacy.html">개인정보 처리방침</a>
+  </footer>
+</main>
+</body>
+</html>
