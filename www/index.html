@@ -100,7 +100,8 @@ details summary{cursor:pointer;font-weight:700;color:#432e13;font-size:14px;padd
 <div class="row"><div class="field"><label for="startTime">실제 출근</label><input id="startTime" type="time"></div><div class="field"><label for="actualEnd">실제 퇴근</label><input id="actualEnd" type="time"></div></div>
 <div class="row"><div class="field"><label for="regularStart">정규 출근</label><input id="regularStart" type="time"></div><div class="field"><label for="regularEnd">정규 퇴근</label><input id="regularEnd" type="time"></div></div>
 <div class="field"><label for="memo">메모</label><textarea id="memo" placeholder="예: 월말 마감, 긴급 대응"></textarea></div>
-<div class="btns"><button class="primary" id="saveBtn">기록 저장</button><button class="danger" id="deleteBtn">삭제</button></div></section>
+<div class="btns"><button class="primary" id="saveBtn">기록 저장</button><button class="secondary" id="cancelOutBtn" hidden>퇴근 취소</button><button class="danger" id="deleteBtn">삭제</button></div>
+<p class="muted" id="cancelOutHint" style="margin:6px 0 0;line-height:1.5" hidden>퇴근 취소는 <b>퇴근 시간만</b> 지우고 출근 시간·메모는 그대로 남겨요. 날짜 기록을 통째로 지우려면 오른쪽 <b>삭제</b>를 눌러 주세요.</p></section>
 
 <section class="card"><h2>이번 달</h2><div class="stats"><div class="stat"><span class="muted">총 초과근무</span><b id="monthSum">0h</b></div><div class="stat"><span class="muted">초과근무 일수</span><b id="monthDays">0일</b></div><div class="stat"><span class="muted">평균</span><b id="monthAvg">0h</b></div></div></section>
 
@@ -140,6 +141,8 @@ details summary{cursor:pointer;font-weight:700;color:#432e13;font-size:14px;padd
   <p class="muted" style="margin:0 0 4px;line-height:1.5">켜 두면 회사 반경에 들어오거나 나갈 때 <b>출근·퇴근을 자동으로 기록</b>해요. 이미 기록된 시간은 바꾸지 않고, 기록이 되면 가볍게 알려 드려요. 둘 다 기본은 꺼짐이에요.</p>
   <label class="check"><input id="autoClockIn" type="checkbox"> 반경 진입 시 자동 출근 기록</label>
   <label class="check"><input id="autoClockOut" type="checkbox"> 반경 이탈 시 자동 퇴근 기록</label>
+  <label class="check"><input id="skipLunchExit" type="checkbox" checked> 점심시간대(11:30~13:30) 자동 퇴근 제외</label>
+  <p class="muted" style="margin:0 0 4px;line-height:1.5">점심 먹으러 회사 반경을 나갔다 와도 퇴근이 자동으로 찍히지 않아요. 점심시간대에는 <b>퇴근 기록할까요?</b> 알림과 퇴근 깜빡 알림도 보내지 않아요(기본 켜짐).</p>
   <div id="autoPlan" class="hint-box">둘 다 꺼져 있어요. 켜면 아이폰 앱에서 반경을 드나들 때 자동으로 기록해요.</div>
 </section>
 
@@ -190,6 +193,9 @@ let settings=JSON.parse(localStorage.getItem(SKEY)||'{"startTime":"08:30","regul
 const $=x=>document.getElementById(x),pad=n=>String(n).padStart(2,'0'),dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,today=()=>dkey(new Date()),min=t=>{if(!t)return null;const [h,m]=t.split(':').map(Number);return h*60+m},fmt=m=>`${Math.floor((m||0)/60)}시간 ${(m||0)%60}분`,short=m=>{if(!m)return'0h';let h=Math.floor(m/60),mm=m%60;return mm?`${h}h ${mm}m`:`${h}h`},save=()=>{localStorage.setItem(KEY,JSON.stringify(records));syncWidget();};
 const dateInput=$('dateInput'), regularStart=$('regularStart'), regularEnd=$('regularEnd');
 const startTime=$('startTime'), actualEnd=$('actualEnd'), memo=$('memo');
+/* 점심시간대(11:30~13:30) 자동 퇴근 제외 — 네이티브 CommuteLunchWindow 와 같은 기준 */
+const LUNCH_START=11*60+30, LUNCH_END=13*60+30;
+function isLunchTime(t){ const m=min(t); return m!==null&&m>=LUNCH_START&&m<LUNCH_END; }
 
 /* ---------- 네이티브 브리지 ---------- */
 const isNative=()=>!!(window.Capacitor&&typeof Capacitor.isNativePlatform==='function'&&Capacitor.isNativePlatform());
@@ -235,6 +241,16 @@ function hero() {
   $('dailyIn').textContent = startTime.value || '—';
   $('dailyOut').textContent = actualEnd.value || '—';
   $('dailyTotal').textContent = compactDuration(early + late);
+  updateCancelOut();
+}
+/* 선택한 날짜에 퇴근 시간이 있을 때만 [퇴근 취소]를 보여 준다(전체 삭제와 구분). */
+function updateCancelOut(){
+  const btn=$('cancelOutBtn'), hint=$('cancelOutHint');
+  if(!btn) return;
+  const saved=records[dateInput.value];
+  const has=!!(saved&&saved.actualEnd)||!!actualEnd.value;
+  btn.hidden=!has;
+  if(hint) hint.hidden=!has;
 }
 function monthStats() {
   const prefix = today().slice(0,7);
@@ -429,6 +445,32 @@ $('quickStart').onclick=()=>quickRecord(startTime,'출근');
 $('quickBtn').onclick=()=>quickRecord(actualEnd,'퇴근');
 $('saveBtn').onclick=()=>persist('기록을 저장했어요.');
 $('deleteBtn').onclick=()=>{const k=dateInput.value;if(records[k]&&confirm('삭제할까요?')){delete records[k];save();loadDate(k);refresh();syncNag();}};
+/* 퇴근 취소: 퇴근 시간(actualEnd)만 지우고 출근 시간·메모·정규 시간은 그대로 둔다. */
+function cancelClockOut(){
+  const k=dateInput.value||today();
+  const saved=records[k];
+  const time=(saved&&saved.actualEnd)||actualEnd.value||'';
+  if(!time){ $('feedback').textContent='지울 퇴근 기록이 없어요.'; updateCancelOut(); return false; }
+  const label=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'short'}).format(new Date(k+'T00:00:00'));
+  if(!confirm(`${label} 퇴근 ${time} 기록을 지울까요?\n출근 기록과 메모는 그대로 남아요.`)) return false;
+  let removedRecord=false;
+  if(saved&&saved.actualEnd){
+    const next=Object.assign({},saved,{actualEnd:'',updatedAt:new Date().toISOString()});
+    if(!next.startTime){ delete records[k]; removedRecord=true; }
+    else { next.overtime=total(next); records[k]=next; }
+    save();
+  }
+  actualEnd.value='';
+  loadDate(k);
+  refresh();
+  syncNag();
+  syncForget();
+  $('feedback').textContent=removedRecord
+    ? `${label} 퇴근 기록을 취소했어요. 남은 기록이 없어 날짜 기록도 비웠어요.`
+    : `${label} 퇴근 기록을 취소했어요. 출근 기록은 그대로 남아 있어요.`;
+  return true;
+}
+$('cancelOutBtn').onclick=cancelClockOut;
 dateInput.onchange=()=>{if(dateInput.value) loadDate(dateInput.value);};
 for(const input of [startTime,actualEnd,regularStart,regularEnd]) input.oninput=hero;
 $('fromDate').onchange=preview;$('toDate').onchange=preview;
@@ -714,7 +756,7 @@ async function testNotification(type){
 
 /* ---------- 설정: 자동 출퇴근 기록 (반경 진입/이탈 시 선택적 자동 저장) ---------- */
 const AUTO_KEY='ot.autoRecord.v1';
-let autoSettings=Object.assign({clockIn:false,clockOut:false},JSON.parse(localStorage.getItem(AUTO_KEY)||'{}'));
+let autoSettings=Object.assign({clockIn:false,clockOut:false,skipLunch:true},JSON.parse(localStorage.getItem(AUTO_KEY)||'{}'));
 let autoStatus=null;
 function autoOnText(on){return on?'켜짐':'꺼짐'}
 function renderAuto(){
@@ -727,6 +769,7 @@ function renderAuto(){
   }
   const lines=[];
   lines.push('자동 출근 기록 <b>'+autoOnText(autoSettings.clockIn)+'</b> · 자동 퇴근 기록 <b>'+autoOnText(autoSettings.clockOut)+'</b>');
+  lines.push('점심시간대(11:30~13:30) 자동 퇴근 제외 <b>'+autoOnText(autoSettings.skipLunch)+'</b>');
   if(s.clockIn||s.clockOut) lines.push('오늘 자동 기록: '+(s.clockIn?'출근 '+s.clockIn:'출근 —')+' · '+(s.clockOut?'퇴근 '+s.clockOut:'퇴근 —'));
   const pending=Array.isArray(s.pending)?s.pending.length:0;
   if(pending) lines.push('앱이 꺼져 있는 동안 만들어진 기록 '+pending+'건을 반영하는 중이에요.');
@@ -736,10 +779,11 @@ function adoptAutoStatus(st){
   if(st) autoStatus=st;
   const ns=st&&st.settings;
   if(ns){
-    autoSettings={clockIn:!!ns.autoClockIn,clockOut:!!ns.autoClockOut};
+    autoSettings={clockIn:!!ns.autoClockIn,clockOut:!!ns.autoClockOut,skipLunch:ns.skipLunchExit!==false};
     localStorage.setItem(AUTO_KEY,JSON.stringify(autoSettings));
     $('autoClockIn').checked=autoSettings.clockIn;
     $('autoClockOut').checked=autoSettings.clockOut;
+    $('skipLunchExit').checked=autoSettings.skipLunch;
   }
   renderAuto();
 }
@@ -748,7 +792,7 @@ async function syncAutoSettings(){
   const P=plugin('GeofenceCommute');
   if(!P||typeof P.syncAutoRecordSettings!=='function'){ renderAuto(); return; }
   try {
-    const st=await P.syncAutoRecordSettings({autoClockIn:!!autoSettings.clockIn,autoClockOut:!!autoSettings.clockOut});
+    const st=await P.syncAutoRecordSettings({autoClockIn:!!autoSettings.clockIn,autoClockOut:!!autoSettings.clockOut,skipLunchExit:autoSettings.skipLunch!==false});
     adoptAutoStatus(st);
   } catch(e){ renderAuto(); }
 }
@@ -759,13 +803,14 @@ async function refreshAutoStatus(){
   try { adoptAutoStatus(await P.getAutoRecordStatus()); } catch(e){ renderAuto(); }
 }
 function persistAutoSettings(){
-  autoSettings={clockIn:$('autoClockIn').checked,clockOut:$('autoClockOut').checked};
+  autoSettings={clockIn:$('autoClockIn').checked,clockOut:$('autoClockOut').checked,skipLunch:$('skipLunchExit').checked};
   localStorage.setItem(AUTO_KEY,JSON.stringify(autoSettings));
   renderAuto();
   syncAutoSettings();
 }
 $('autoClockIn').onchange=persistAutoSettings;
 $('autoClockOut').onchange=persistAutoSettings;
+$('skipLunchExit').onchange=persistAutoSettings;
 /* 이미 기록된 시간은 절대 덮어쓰지 않는다. */
 function autoRecordDecision(evt,record){
   const r=record||{};
@@ -776,6 +821,11 @@ function autoRecordDecision(evt,record){
   if(!r.startTime) return 'skipped';
   if(r.actualEnd) return r.actualEnd===evt.time?'same':'skipped';
   return 'apply';
+}
+/* 점심시간대(11:30~13:30) 자동 퇴근 제외가 켜져 있으면 그 시각의 자동 퇴근은 기록하지 않는다.
+   위젯에서 직접 누른 [퇴근 찍기]는 사용자의 명시적 기록이므로 이 규칙을 적용하지 않는다. */
+function lunchSkipsAutoOut(evt){
+  return autoSettings.skipLunch!==false && !!evt && evt.type==='out' && isLunchTime(evt.time);
 }
 function applyAutoRecord(evt){
   if(!evt||!evt.date||!evt.type||!evt.time) return 'retry';
@@ -818,6 +868,7 @@ async function drainAutoRecords(){
   if(!list.length){ refreshAutoStatus(); return; }
   const ack=[],applied=[];
   for(const evt of list){
+    if(lunchSkipsAutoOut(evt)){ ack.push(evt.id); continue; }
     const result=applyAutoRecord(evt);
     if(result==='retry') continue;
     ack.push(evt.id);
@@ -829,8 +880,15 @@ async function drainAutoRecords(){
 }
 function handleAutoRecordPush(data){
   if(!data||!data.type||!data.date||!data.time) return;
-  const result=applyAutoRecord(data);
   const P=plugin('GeofenceCommute');
+  if(lunchSkipsAutoOut(data)){
+    // 점심시간대 외출이면 자동 퇴근을 만들지 않고 큐에서만 정리한다.
+    if(data.id&&P&&typeof P.ackAutoRecords==='function'){ try{ P.ackAutoRecords({ids:[data.id]}); }catch(e){} }
+    $('feedback').textContent='점심시간대라 자동 퇴근은 기록하지 않았어요.';
+    refreshAutoStatus();
+    return;
+  }
+  const result=applyAutoRecord(data);
   if(data.id&&P&&typeof P.ackAutoRecords==='function'){ try{ P.ackAutoRecords({ids:[data.id]}); }catch(e){} }
   if(result==='applied') finishAutoRecords([data]);
   refreshAutoStatus();
@@ -1091,12 +1149,12 @@ async function drainPending(){
 /* ---------- 초기화 ---------- */
 const n0=new Date();$('fromDate').value=`${n0.getFullYear()}-${pad(n0.getMonth()+1)}-01`;$('toDate').value=dkey(new Date(n0.getFullYear(),n0.getMonth()+1,0));
 fillGeofenceForm();loadDate(today());refresh();renderPerm();renderNag(null);renderForget(null);
-$('autoClockIn').checked=autoSettings.clockIn;$('autoClockOut').checked=autoSettings.clockOut;renderAuto();
+$('autoClockIn').checked=autoSettings.clockIn;$('autoClockOut').checked=autoSettings.clockOut;$('skipLunchExit').checked=autoSettings.skipLunch!==false;renderAuto();
 $('appVersion').textContent='1.0';
 initNative();
 try { if(isNative()){ const App=plugin('App'); if(App&&App.getInfo){ App.getInfo().then(i=>{$('appVersion').textContent=`${i.version} (${i.build})`;}).catch(()=>{}); } } } catch(e) {}
 if(!isNative()&&'serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 
 /* 헤드리스 검증용 (앱 동작에는 영향 없음) */
-window.__ot={handleCommuteAction,get records(){return records},get settings(){return settings},exportRows,tsv,csv,recordsFromCsv,recordsFromJson,applyImport,importText,loadDate,showTab,dkey,today,persist,syncNag,syncForget,renderNag,renderForget,get nagStatus(){return nagStatus},get nagSettings(){return nagSettings},get forgetStatus(){return forgetStatus},applyAutoRecord,autoRecordDecision,drainAutoRecords,handleAutoRecordPush,persistAutoSettings,get autoSettings(){return autoSettings},get autoStatus(){return autoStatus},syncWidget,drainWidgetRecords,widgetPayload};
+window.__ot={handleCommuteAction,get records(){return records},get settings(){return settings},exportRows,tsv,csv,recordsFromCsv,recordsFromJson,applyImport,importText,loadDate,showTab,dkey,today,persist,syncNag,syncForget,renderNag,renderForget,get nagStatus(){return nagStatus},get nagSettings(){return nagSettings},get forgetStatus(){return forgetStatus},applyAutoRecord,autoRecordDecision,drainAutoRecords,handleAutoRecordPush,persistAutoSettings,get autoSettings(){return autoSettings},get autoStatus(){return autoStatus},syncWidget,drainWidgetRecords,widgetPayload,cancelClockOut,updateCancelOut,isLunchTime,lunchSkipsAutoOut};
 </script></body></html>
