@@ -5,7 +5,7 @@
  A. 규칙(순수 계산): 자동 출근/자동 퇴근이 켜졌을 때만 기록, 이미 기록된 시각은 덮어쓰지 않음,
     자동 퇴근은 출근 기록이 있을 때만, 자동 퇴근 시 독촉·깜빡 알림 취소
  B. 정적 검사: 플러그인 메서드 4개·UserDefaults 기본 OFF·자동 기록 문구·기준선 미기록·
-    종료 상태 대기 큐·웹 화면(토글 2개·기본 OFF)·UIScene 라이프사이클/빌드 번호 10
+    종료 상태 대기 큐·웹 화면(토글 2개·기본 OFF)·UIScene 라이프사이클/빌드 번호 11
  C. 헤드리스 Chromium + 가짜 네이티브:
     - 토글 기본 OFF, 켜면 syncAutoRecordSettings 로 즉시 동기화
     - 앱이 꺼져 있는 동안 만들어진 기록(대기 큐)을 앱 시작 시 기록에 반영하고 큐에서 지움
@@ -228,8 +228,10 @@ def static_checks():
     for name in ('syncAutoRecordSettings', 'getAutoRecordStatus', 'getAutoRecords', 'ackAutoRecords'):
         check(f'플러그인 메서드 {name}', name in methods)
 
-    check('설정 기본값 OFF(점심 제외는 ON)',
-          'static let off = Settings(autoClockIn: false, autoClockOut: false, skipLunchExit: true)' in auto)
+    check('설정 기본값 OFF(점심 제외는 ON, 점심 11:30~13:30)',
+          'static let off = Settings(autoClockIn: false,' in auto
+          and 'skipLunchExit: true,' in auto
+          and 'lunchStart: CommuteLunchWindow.defaultStartText,' in auto)
     check('설정 저장소는 UserDefaults(앱이 꺼져 있어도 읽음)',
           'UserDefaults.standard' in auto and 'autoRecord.settings.v1' in auto)
     check('오늘 상태·대기 큐도 UserDefaults', 'autoRecord.day.v1' in auto and 'autoRecord.pending.v1' in auto)
@@ -263,9 +265,9 @@ def static_checks():
     check('웹: 자동 출퇴근 설정 카드', all(f'id="{i}"' in html for i in
                                         ('autoClockIn', 'autoClockOut', 'autoPlan', 'autoTag')))
     check('웹: 자동 토글 두 개가 기본 OFF(점심 제외 ON)',
-          'autoSettings=Object.assign({clockIn:false,clockOut:false,skipLunch:true}' in html)
+          'const AUTO_DEFAULTS={clockIn:false,clockOut:false,skipLunch:true' in html)
     check('웹: 토글 변경 시 즉시 네이티브 동기화',
-          "P.syncAutoRecordSettings({autoClockIn:!!autoSettings.clockIn,autoClockOut:!!autoSettings.clockOut,skipLunchExit:autoSettings.skipLunch!==false})" in html)
+          "P.syncAutoRecordSettings({autoClockIn:!!autoSettings.clockIn,autoClockOut:!!autoSettings.clockOut,skipLunchExit:autoSettings.skipLunch!==false,lunchStart:autoSettings.lunchStart,lunchEnd:autoSettings.lunchEnd})" in html)
     check('웹: 시작 시 대기 큐 반영', 'await drainAutoRecords();' in html and 'P.getAutoRecords(' in html)
     check('웹: 반영 후 ackAutoRecords', 'P.ackAutoRecords({ids:ack})' in html)
     check('웹: 이미 기록된 시간은 덮어쓰지 않음',
@@ -276,9 +278,9 @@ def static_checks():
           and 'syncNag();' in html)
 
     cm = read('codemagic.yaml')
-    check('codemagic: 빌드 번호 10 고정', 'APP_BUILD_NUMBER: "10"' in cm and '$BUILD" != "10"' in cm)
+    check('codemagic: 빌드 번호 11 고정', 'APP_BUILD_NUMBER: "11"' in cm and '$BUILD" != "11"' in cm)
     pbx = read('ios/App/App.xcodeproj/project.pbxproj')
-    check('Xcode: CURRENT_PROJECT_VERSION = 10 (앱·위젯)', pbx.count('CURRENT_PROJECT_VERSION = 10;') >= 2
+    check('Xcode: CURRENT_PROJECT_VERSION = 11 (앱·위젯)', pbx.count('CURRENT_PROJECT_VERSION = 11;') >= 2
           and 'CURRENT_PROJECT_VERSION = 9;' not in pbx)
     check('Xcode: MARKETING_VERSION = 1.0 (앱·위젯)', pbx.count('MARKETING_VERSION = 1.0;') >= 2)
 

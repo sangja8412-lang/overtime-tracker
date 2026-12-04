@@ -18,26 +18,45 @@ enum CommuteAutoRecordStore {
     struct Settings: Codable {
         var autoClockIn: Bool
         var autoClockOut: Bool
-        /// 점심시간대(11:30~13:30)에는 반경을 벗어나도 자동 퇴근을 기록하지 않는다(기본 켜짐).
+        /// 점심 제외 시간대에는 반경을 벗어나도 자동 퇴근을 기록하지 않는다(기본 켜짐).
         var skipLunchExit: Bool
+        /// 점심 제외 시작·종료 시각("HH:MM"). 사용자가 설정 탭에서 바꿀 수 있다(기본 11:30·13:30).
+        var lunchStart: String
+        var lunchEnd: String
 
-        static let off = Settings(autoClockIn: false, autoClockOut: false, skipLunchExit: true)
+        static let off = Settings(autoClockIn: false,
+                                 autoClockOut: false,
+                                 skipLunchExit: true,
+                                 lunchStart: CommuteLunchWindow.defaultStartText,
+                                 lunchEnd: CommuteLunchWindow.defaultEndText)
 
-        init(autoClockIn: Bool, autoClockOut: Bool, skipLunchExit: Bool = true) {
+        init(autoClockIn: Bool,
+             autoClockOut: Bool,
+             skipLunchExit: Bool = true,
+             lunchStart: String = CommuteLunchWindow.defaultStartText,
+             lunchEnd: String = CommuteLunchWindow.defaultEndText) {
             self.autoClockIn = autoClockIn
             self.autoClockOut = autoClockOut
             self.skipLunchExit = skipLunchExit
+            let window = CommuteLunchWindow.normalized(start: lunchStart, end: lunchEnd)
+            self.lunchStart = window.startText
+            self.lunchEnd = window.endText
         }
 
-        // 이전 빌드(1.0 빌드 8)에 저장된 설정에는 skipLunchExit 가 없으므로,
-        // 디코딩이 실패해 설정이 통째로 꺼지지 않도록 기본값을 켜짐으로 둔다.
-        enum CodingKeys: String, CodingKey { case autoClockIn, autoClockOut, skipLunchExit }
+        // 이전 빌드에 저장된 설정에는 새 키가 없으므로,
+        // 디코딩이 실패해 설정이 통째로 꺼지지 않도록 기본값을 채운다.
+        enum CodingKeys: String, CodingKey { case autoClockIn, autoClockOut, skipLunchExit, lunchStart, lunchEnd }
 
         init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             autoClockIn = try container.decodeIfPresent(Bool.self, forKey: .autoClockIn) ?? false
             autoClockOut = try container.decodeIfPresent(Bool.self, forKey: .autoClockOut) ?? false
             skipLunchExit = try container.decodeIfPresent(Bool.self, forKey: .skipLunchExit) ?? true
+            let window = CommuteLunchWindow.normalized(
+                start: try container.decodeIfPresent(String.self, forKey: .lunchStart) ?? CommuteLunchWindow.defaultStartText,
+                end: try container.decodeIfPresent(String.self, forKey: .lunchEnd) ?? CommuteLunchWindow.defaultEndText)
+            lunchStart = window.startText
+            lunchEnd = window.endText
         }
     }
 
@@ -175,7 +194,9 @@ enum CommuteAutoRecordStore {
         let value = settings
         return ["autoClockIn": value.autoClockIn,
                 "autoClockOut": value.autoClockOut,
-                "skipLunchExit": value.skipLunchExit]
+                "skipLunchExit": value.skipLunchExit,
+                "lunchStart": value.lunchStart,
+                "lunchEnd": value.lunchEnd]
     }
 
     static func status(now: Date = Date()) -> [String: Any] {
@@ -191,19 +212,50 @@ enum CommuteAutoRecordStore {
     }
 }
 
-// MARK: - 점심시간대(11:30~13:30)
+// MARK: - 점심 제외 시간대 (설정에서 바꾼 값, 기본 11:30~13:30)
 
 /// 점심 먹으려고 회사 반경을 잠깐 벗어나는 시간대.
 /// 이 시간대의 지오펜스 이탈은 '퇴근'이 아니므로 자동 퇴근·대기 큐·퇴근 알림을 만들지 않는다.
-/// (설정에서 끄면 예전처럼 이탈 시각 그대로 동작한다.)
+/// 시작·종료 시각은 설정 탭에서 정한 `lunchStart`·`lunchEnd` 를 쓰고(기본 11:30 ~ 13:30),
+/// 설정에서 끄면 예전처럼 이탈 시각 그대로 동작한다.
 enum CommuteLunchWindow {
-    static let startMinutes = 11 * 60 + 30   // 11:30
-    static let endMinutes = 13 * 60 + 30     // 13:30 (13:30 은 포함하지 않음)
+    static let defaultStartText = "11:30"
+    static let defaultEndText = "13:30"
+    static let defaultStartMinutes = 11 * 60 + 30
+    static let defaultEndMinutes = 13 * 60 + 30
 
-    static func contains(_ date: Date, calendar: Calendar = .current) -> Bool {
+    /// "HH:MM" → 자정부터의 분. 형식이 틀리면 nil.
+    static func minutes(from text: String) -> Int? {
+        let parts = text.split(separator: ":", omittingEmptySubsequences: false)
+        guard parts.count == 2,
+              let hour = Int(parts[0]), let minute = Int(parts[1]),
+              (0...23).contains(hour), (0...59).contains(minute) else { return nil }
+        return hour * 60 + minute
+    }
+
+    static func text(_ minutes: Int) -> String {
+        String(format: "%02d:%02d", minutes / 60, minutes % 60)
+    }
+
+    /// 시작 < 종료인 유효한 시간대만 돌려준다. 잘못된 값이면 기본 11:30~13:30.
+    static func normalized(start: String, end: String)
+        -> (startText: String, endText: String, startMinutes: Int, endMinutes: Int) {
+        guard let startMinutes = minutes(from: start),
+              let endMinutes = minutes(from: end),
+              startMinutes < endMinutes else {
+            return (defaultStartText, defaultEndText, defaultStartMinutes, defaultEndMinutes)
+        }
+        return (text(startMinutes), text(endMinutes), startMinutes, endMinutes)
+    }
+
+    /// `settings` 에 저장된 시작·종료 시각으로 판단한다(기본 인자는 UserDefaults 의 현재 설정).
+    static func contains(_ date: Date,
+                         settings: CommuteAutoRecordStore.Settings = CommuteAutoRecordStore.settings,
+                         calendar: Calendar = .current) -> Bool {
+        let window = normalized(start: settings.lunchStart, end: settings.lunchEnd)
         let parts = calendar.dateComponents([.hour, .minute], from: date)
         guard let hour = parts.hour, let minute = parts.minute else { return false }
         let minutes = hour * 60 + minute
-        return minutes >= startMinutes && minutes < endMinutes
+        return minutes >= window.startMinutes && minutes < window.endMinutes
     }
 }

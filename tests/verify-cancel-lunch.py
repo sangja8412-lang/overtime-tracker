@@ -6,7 +6,7 @@
     켜졌/꺼졌을 때의 판단, 퇴근 취소 후 출근·메모 유지와 초과근무 재계산
  B. 정적 검사: 웹(퇴근 취소 버튼·힌트, 점심 토글 기본 켜짐, 네이티브 동기화 payload),
     네이티브(CommuteLunchWindow·skipLunchExit 저장/디코딩·지오펜스 이탈 분기·독촉/깜빡 미예약),
-    codemagic/Xcode 빌드 번호 10
+    codemagic/Xcode 빌드 번호 11
  C. 헤드리스 Chromium + 가짜 네이티브:
     - 퇴근 기록이 있을 때만 [퇴근 취소]가 보이고, 누르면 퇴근만 지우고 출근·메모는 유지
     - 퇴근 취소가 네이티브(clockOut '')·위젯(App Group) 상태까지 갱신
@@ -143,7 +143,7 @@ def static_checks():
           "const has=!!(saved&&saved.actualEnd)||!!actualEnd.value;" in html)
 
     check('웹: 점심 제외 토글(기본 체크)', 'id="skipLunchExit" type="checkbox" checked' in html)
-    check('웹: 점심 제외 기본값 ON', 'autoSettings=Object.assign({clockIn:false,clockOut:false,skipLunch:true}' in html)
+    check('웹: 점심 제외 기본값 ON', 'const AUTO_DEFAULTS={clockIn:false,clockOut:false,skipLunch:true' in html)
     check('웹: 점심 제외를 네이티브에 전달', 'skipLunchExit:autoSettings.skipLunch!==false' in html)
     check('웹: 점심 시각 자동 퇴근은 버림(대기 큐도 정리)',
           'function lunchSkipsAutoOut(evt)' in html and 'if(lunchSkipsAutoOut(evt)){ ack.push(evt.id); continue; }' in html)
@@ -152,16 +152,17 @@ def static_checks():
     widget_drain = html[html.index('async function drainWidgetRecords'):html.index('/* ---------- 설정: 퇴근 독촉 알림')]
     check('웹: 위젯 수동 퇴근에는 점심 규칙 미적용', 'lunchSkipsAutoOut' not in widget_drain)
 
-    check('네이티브: 점심시간 경계 11:30~13:30',
-          'static let startMinutes = 11 * 60 + 30' in auto and 'static let endMinutes = 13 * 60 + 30' in auto)
-    check('네이티브: 시각 포함 판정', 'return minutes >= startMinutes && minutes < endMinutes' in auto)
+    check('네이티브: 점심시간 기본 경계 11:30~13:30',
+          'static let defaultStartMinutes = 11 * 60 + 30' in auto and 'static let defaultEndMinutes = 13 * 60 + 30' in auto)
+    check('네이티브: 시각 포함 판정(시작 이상 ~ 종료 미만)',
+          'return minutes >= window.startMinutes && minutes < window.endMinutes' in auto)
     check('네이티브: 설정에 skipLunchExit', 'var skipLunchExit: Bool' in auto)
     check('네이티브: 점심 제외 기본 켜짐', 'skipLunchExit: true' in auto)
     check('네이티브: 옛 설정(키 없음)도 안전하게 디코딩',
           'decodeIfPresent(Bool.self, forKey: .skipLunchExit) ?? true' in auto)
     check('네이티브: 설정 payload 에 skipLunchExit', '"skipLunchExit": value.skipLunchExit' in auto)
     check('네이티브: 지오펜스 이탈에 점심 분기',
-          'let lunchSkip = settings.skipLunchExit && CommuteLunchWindow.contains(now)' in swift)
+          'let lunchSkip = settings.skipLunchExit && CommuteLunchWindow.contains(now, settings: settings)' in swift)
     check('네이티브: 점심이면 자동 기록·알림 전에 빠져나감',
           'if lunchSkip {\n            // 점심 먹으러 나갔다 오는 길' in swift)
     check('네이티브: 점심 이탈은 독촉 끄지 않음',
@@ -171,9 +172,9 @@ def static_checks():
 
     cm = read('codemagic.yaml')
     pbx = read('ios/App/App.xcodeproj/project.pbxproj')
-    check('codemagic: 빌드 번호 10 고정', 'APP_BUILD_NUMBER: "10"' in cm and '$BUILD" != "10"' in cm)
-    check('Xcode: CURRENT_PROJECT_VERSION = 10 (앱·위젯)',
-          pbx.count('CURRENT_PROJECT_VERSION = 10;') == 4 and 'CURRENT_PROJECT_VERSION = 9;' not in pbx)
+    check('codemagic: 빌드 번호 11 고정', 'APP_BUILD_NUMBER: "11"' in cm and '$BUILD" != "11"' in cm)
+    check('Xcode: CURRENT_PROJECT_VERSION = 11 (앱·위젯)',
+          pbx.count('CURRENT_PROJECT_VERSION = 11;') == 4 and 'CURRENT_PROJECT_VERSION = 10;' not in pbx)
 
     readme = read('README.md')
     check('README: 두 기능 문서화', '퇴근 취소' in readme and '11:30~13:30' in readme)
@@ -255,7 +256,7 @@ FAKE = r"""
   window.Capacitor = {
     isNativePlatform: () => true,
     getPlatform: () => 'ios',
-    Plugins: { GeofenceCommute, Filesystem: {}, Share: {}, App: { getInfo: () => Promise.resolve({ version: '1.0', build: '10' }) } },
+    Plugins: { GeofenceCommute, Filesystem: {}, Share: {}, App: { getInfo: () => Promise.resolve({ version: '1.0', build: '11' }) } },
     registerPlugin: () => GeofenceCommute,
     isPluginAvailable: () => true,
     convertFileSrc: (u) => u,
@@ -333,7 +334,7 @@ def headless():
             page.wait_for_timeout(500)
             check('설정: 점심 제외 토글 기본 켜짐', page.is_checked('#skipLunchExit'))
             plan = page.inner_text('#autoPlan')
-            check('설정 카드: 점심 제외 상태 표시', '점심시간대(11:30~13:30) 자동 퇴근 제외' in plan
+            check('설정 카드: 점심 제외 상태 표시', '점심 제외 시간대' in plan and '11:30~13:30' in plan
                   and '켜짐' in plan, plan.replace('\n', ' | ')[:200])
             page.screenshot(path=os.path.join(SHOTS, '32-lunch-setting.png'), full_page=True)
             page.uncheck('#skipLunchExit')

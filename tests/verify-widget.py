@@ -6,7 +6,7 @@
     퇴근은 출근이 있을 때만, 앱이 아직 반영하지 않은 위젯 기록은 웹 동기화가 지우지 않음
  B. 정적 검사: App Group 공유 저장소·위젯 타깃·entitlements·AppIntent(RecordCommuteIntent)·
     알림 카테고리(COMMUTE_IN / COMMUTE_OUT, 백그라운드 [출근 찍기]·[퇴근 찍기])·
-    액션 처리(독촉·깜빡 취소 + 위젯 리로드)·codemagic 빌드 번호 10
+    액션 처리(독촉·깜빡 취소 + 위젯 리로드)·codemagic 빌드 번호 11
  C. 헤드리스 Chromium + 가짜 네이티브:
     - 앱이 기록을 저장하면 위젯 상태(syncWidgetState)를 App Group 에 밀어 넣음
     - 앱 시작 시 위젯에서 찍어 둔 기록을 오늘 기록에 반영하고 큐에서 지움
@@ -201,7 +201,7 @@ def static_checks():
     check('앱 그룹 Entitlements (앱)', 'CODE_SIGN_ENTITLEMENTS = App/App.entitlements;' in pbx)
     check('앱 그룹 Entitlements (위젯)', 'CODE_SIGN_ENTITLEMENTS = OvertimeWidget/OvertimeWidget.entitlements;' in pbx)
     check('Embed App Extensions 단계', 'Embed App Extensions' in pbx)
-    check('빌드 번호 10 (앱·위젯)', pbx.count('CURRENT_PROJECT_VERSION = 10;') == 4
+    check('빌드 번호 11 (앱·위젯)', pbx.count('CURRENT_PROJECT_VERSION = 11;') == 4
           and 'CURRENT_PROJECT_VERSION = 8;' not in pbx, str(pbx.count('CURRENT_PROJECT_VERSION = 8;')))
 
     app_ent = plistlib.load(open(os.path.join(ROOT, 'ios/App/App/App.entitlements'), 'rb'))
@@ -214,7 +214,7 @@ def static_checks():
     check('위젯 Info.plist: widgetkit-extension',
           widget_info.get('NSExtension', {}).get('NSExtensionPointIdentifier') == 'com.apple.widgetkit-extension')
 
-    check('codemagic: 빌드 번호 10 고정', 'APP_BUILD_NUMBER: "10"' in cm and '$BUILD" != "10"' in cm)
+    check('codemagic: 빌드 번호 11 고정', 'APP_BUILD_NUMBER: "11"' in cm and '$BUILD" != "11"' in cm)
     check('codemagic: ios-check 에서 위젯 산출물 확인', 'OvertimeWidgetExtension.appex' in cm
           and 'com.kyeore.overtimetracker.widget' in cm)
 

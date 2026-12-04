@@ -1,6 +1,7 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2a2118"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><title>퇴근했니?</title>
 <style>
-body{margin:0;background:#f6efe2;color:#2a2118;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif}.wrap{max-width:720px;margin:auto;padding:14px}.card{background:#fff;border:1px solid #e8dac0;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 10px 28px rgba(17,24,39,.07)}h1{margin:0;font-size:26px}.sub,.muted{color:#6b7280;font-size:13px}.hero{background:linear-gradient(135deg,#2a2118,#374151);color:#fff;border-radius:18px;padding:16px;margin:12px 0}.big{font-size:34px;font-weight:800;margin:4px 0}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin-bottom:10px}label{display:block;color:#6b7280;font-size:12px;margin-bottom:5px}input,textarea,button{font:inherit}input,textarea{width:100%;box-sizing:border-box;border:1px solid #e8dac0;border-radius:12px;padding:11px;background:#fff}textarea{min-height:72px}button{border:0;border-radius:12px;padding:12px 14px;font-weight:700}.primary{background:#2a2118;color:#fff}.secondary{background:#eeeae0}.danger{background:#fee2e2;color:#991b1b}.quick{width:100%;font-size:18px;padding:15px;background:#2a2118;color:#fff}.btns{display:flex;gap:8px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f8f6f0;border:1px solid #e8dac0;border-radius:14px;padding:10px}.stat b{display:block;font-size:18px;margin-top:5px}.item{padding:11px 0;border-bottom:1px solid #e8dac0;display:grid;grid-template-columns:86px 1fr auto;gap:8px}.pill{display:inline-block;background:#f3f4f6;border-radius:999px;padding:4px 8px;font-size:12px;font-weight:700}.preview{white-space:pre-wrap;background:#f8f6f0;border:1px solid #e8dac0;border-radius:12px;padding:11px;font-size:12px;overflow:auto;max-height:240px}@media(max-width:600px){.row{grid-template-columns:1fr}.item{grid-template-columns:78px 1fr}.item button{grid-column:1/-1}}
+body{margin:0;background:#f6efe2;color:#2a2118;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif}.wrap{max-width:720px;margin:auto;padding:14px}.card{background:#fff;border:1px solid #e8dac0;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 10px 28px rgba(17,24,39,.07)}h1{margin:0;font-size:26px}.sub,.muted{color:#6b7280;font-size:13px}.hero{background:linear-gradient(135deg,#2a2118,#374151);color:#fff;border-radius:18px;padding:16px;margin:12px 0}.big{font-size:34px;font-weight:800;margin:4px 0}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin-bottom:10px}label{display:block;color:#6b7280;font-size:12px;margin-bottom:5px}input,textarea,button{font:inherit}input,textarea{width:100%;box-sizing:border-box;border:1px solid #e8dac0;border-radius:12px;padding:11px;background:#fff}textarea{min-height:72px}button{border:0;border-radius:12px;padding:12px 14px;font-weight:700}.primary{background:#2a2118;color:#fff}.secondary{background:#eeeae0}.danger{background:#fee2e2;color:#991b1b}.quick{width:100%;font-size:18px;padding:15px;background:#2a2118;color:#fff}.btns{display:flex;gap:8px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f8f6f0;border:1px solid #e8dac0;border-radius:14px;padding:10px}.stat b{display:block;font-size:18px;margin-top:5px}.item{padding:11px 0;border-bottom:1px solid #e8dac0;display:grid;grid-template-columns:86px 1fr auto;gap:8px}.pill{display:inline-block;background:#f3f4f6;border-radius:999px;padding:4px 8px;font-size:12px;font-weight:700}.preview{white-space:pre-wrap;background:#f8f6f0;border:1px solid #e8dac0;border-radius:12px;padding:11px;font-size:12px;overflow:auto;max-height:240px}.lunch-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.row{grid-template-columns:1fr}.item{grid-template-columns:78px 1fr}.item button{grid-column:1/-1}}
 
 .wrap{padding:24px 16px max(24px,env(safe-area-inset-bottom))}
 .card{background:#fffdf9;padding:clamp(16px,4vw,26px);box-shadow:0 8px 24px #3232250c}
@@ -141,7 +142,12 @@ details summary{cursor:pointer;font-weight:700;color:#432e13;font-size:14px;padd
   <p class="muted" style="margin:0 0 4px;line-height:1.5">켜 두면 회사 반경에 들어오거나 나갈 때 <b>출근·퇴근을 자동으로 기록</b>해요. 이미 기록된 시간은 바꾸지 않고, 기록이 되면 가볍게 알려 드려요. 둘 다 기본은 꺼짐이에요.</p>
   <label class="check"><input id="autoClockIn" type="checkbox"> 반경 진입 시 자동 출근 기록</label>
   <label class="check"><input id="autoClockOut" type="checkbox"> 반경 이탈 시 자동 퇴근 기록</label>
-  <label class="check"><input id="skipLunchExit" type="checkbox" checked> 점심시간대(11:30~13:30) 자동 퇴근 제외</label>
+  <label class="check"><input id="skipLunchExit" type="checkbox" checked> 점심시간대(<span id="lunchLabelTimes">11:30~13:30</span>) 자동 퇴근 제외</label>
+  <div class="lunch-row" style="margin-top:8px">
+    <div class="field"><label for="lunchStart">점심 제외 시작</label><input id="lunchStart" type="time" value="11:30"></div>
+    <div class="field"><label for="lunchEnd">점심 제외 종료</label><input id="lunchEnd" type="time" value="13:30"></div>
+  </div>
+  <p class="muted" id="lunchError" style="margin:0 0 6px;line-height:1.5;color:#991b1b" hidden></p>
   <p class="muted" style="margin:0 0 4px;line-height:1.5">점심 먹으러 회사 반경을 나갔다 와도 퇴근이 자동으로 찍히지 않아요. 점심시간대에는 <b>퇴근 기록할까요?</b> 알림과 퇴근 깜빡 알림도 보내지 않아요(기본 켜짐).</p>
   <div id="autoPlan" class="hint-box">둘 다 꺼져 있어요. 켜면 아이폰 앱에서 반경을 드나들 때 자동으로 기록해요.</div>
 </section>
@@ -193,9 +199,28 @@ let settings=JSON.parse(localStorage.getItem(SKEY)||'{"startTime":"08:30","regul
 const $=x=>document.getElementById(x),pad=n=>String(n).padStart(2,'0'),dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,today=()=>dkey(new Date()),min=t=>{if(!t)return null;const [h,m]=t.split(':').map(Number);return h*60+m},fmt=m=>`${Math.floor((m||0)/60)}시간 ${(m||0)%60}분`,short=m=>{if(!m)return'0h';let h=Math.floor(m/60),mm=m%60;return mm?`${h}h ${mm}m`:`${h}h`},save=()=>{localStorage.setItem(KEY,JSON.stringify(records));syncWidget();};
 const dateInput=$('dateInput'), regularStart=$('regularStart'), regularEnd=$('regularEnd');
 const startTime=$('startTime'), actualEnd=$('actualEnd'), memo=$('memo');
-/* 점심시간대(11:30~13:30) 자동 퇴근 제외 — 네이티브 CommuteLunchWindow 와 같은 기준 */
-const LUNCH_START=11*60+30, LUNCH_END=13*60+30;
-function isLunchTime(t){ const m=min(t); return m!==null&&m>=LUNCH_START&&m<LUNCH_END; }
+/* 점심 제외 시간대 — 설정에서 바꾼 값을 쓰고, 잘못된 값이면 기본 11:30~13:30(네이티브 CommuteLunchWindow 와 같은 기준) */
+const LUNCH_DEFAULT_START='11:30', LUNCH_DEFAULT_END='13:30';
+function lunchBounds(s){
+  s=s||(typeof autoSettings!=='undefined'?autoSettings:null)||{};
+  let a=min(s.lunchStart||LUNCH_DEFAULT_START), b=min(s.lunchEnd||LUNCH_DEFAULT_END);
+  if(a===null||b===null||a>=b){ a=min(LUNCH_DEFAULT_START); b=min(LUNCH_DEFAULT_END); }
+  return [a,b];
+}
+function lunchWindowText(s){
+  const [a,b]=lunchBounds(s), hm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+  return hm(a)+'~'+hm(b);
+}
+/* 시작 < 종료 검증. 잘못된 값이면 안내 문구를 돌려준다. */
+function lunchRangeError(start,end){
+  if(!start||!end) return '점심 제외 시작·종료 시각을 모두 넣어 주세요.';
+  const a=min(start), b=min(end);
+  if(a===null||b===null) return '점심 제외 시각을 HH:MM 형식으로 넣어 주세요.';
+  if(a===b) return '점심 제외 시작과 종료가 같아요. 종료를 시작보다 늦게 넣어 주세요.';
+  if(a>b) return '점심 제외 시작은 종료보다 빨라야 해요. 예: 11:30 ~ 13:30';
+  return '';
+}
+function isLunchTime(t){ const m=min(t); const [a,b]=lunchBounds(); return m!==null&&m>=a&&m<b; }
 
 /* ---------- 네이티브 브리지 ---------- */
 const isNative=()=>!!(window.Capacitor&&typeof Capacitor.isNativePlatform==='function'&&Capacitor.isNativePlatform());
@@ -756,9 +781,32 @@ async function testNotification(type){
 
 /* ---------- 설정: 자동 출퇴근 기록 (반경 진입/이탈 시 선택적 자동 저장) ---------- */
 const AUTO_KEY='ot.autoRecord.v1';
-let autoSettings=Object.assign({clockIn:false,clockOut:false,skipLunch:true},JSON.parse(localStorage.getItem(AUTO_KEY)||'{}'));
+const AUTO_DEFAULTS={clockIn:false,clockOut:false,skipLunch:true,lunchStart:LUNCH_DEFAULT_START,lunchEnd:LUNCH_DEFAULT_END};
+/* 이전 빌드(1.0 빌드 9 이하)에 저장된 설정에는 점심 시작·종료가 없으므로 기본값(11:30·13:30)을 채운다. */
+function autoSettingsFrom(raw){
+  const s=Object.assign({},AUTO_DEFAULTS,raw||{});
+  if(lunchRangeError(s.lunchStart,s.lunchEnd)){ s.lunchStart=LUNCH_DEFAULT_START; s.lunchEnd=LUNCH_DEFAULT_END; }
+  return s;
+}
+let autoSettings=autoSettingsFrom(JSON.parse(localStorage.getItem(AUTO_KEY)||'{}'));
 let autoStatus=null;
 function autoOnText(on){return on?'켜짐':'꺼짐'}
+/* 체크 상태에 따라 입력칸을 켜고 끄고, 요약·체크박스 문구의 시간을 지금 설정으로 맞춘다. */
+function updateLunchInputs(force){
+  const start=$('lunchStart'), end=$('lunchEnd');
+  if(!start||!end) return;
+  const label=$('lunchLabelTimes');
+  if(label) label.textContent=lunchWindowText(autoSettings);
+  start.disabled=!autoSettings.skipLunch;
+  end.disabled=!autoSettings.skipLunch;
+  if(force!==false){ start.value=autoSettings.lunchStart; end.value=autoSettings.lunchEnd; }
+}
+function setLunchError(msg){
+  const el=$('lunchError');
+  if(!el) return;
+  el.textContent=msg||'';
+  el.hidden=!msg;
+}
 function renderAuto(){
   const box=$('autoPlan'); if(!box) return;
   const s=autoStatus||{};
@@ -769,7 +817,7 @@ function renderAuto(){
   }
   const lines=[];
   lines.push('자동 출근 기록 <b>'+autoOnText(autoSettings.clockIn)+'</b> · 자동 퇴근 기록 <b>'+autoOnText(autoSettings.clockOut)+'</b>');
-  lines.push('점심시간대(11:30~13:30) 자동 퇴근 제외 <b>'+autoOnText(autoSettings.skipLunch)+'</b>');
+  lines.push('점심 제외 시간대 <b>'+lunchWindowText()+'</b> 자동 퇴근 제외 <b>'+autoOnText(autoSettings.skipLunch)+'</b>');
   if(s.clockIn||s.clockOut) lines.push('오늘 자동 기록: '+(s.clockIn?'출근 '+s.clockIn:'출근 —')+' · '+(s.clockOut?'퇴근 '+s.clockOut:'퇴근 —'));
   const pending=Array.isArray(s.pending)?s.pending.length:0;
   if(pending) lines.push('앱이 꺼져 있는 동안 만들어진 기록 '+pending+'건을 반영하는 중이에요.');
@@ -779,11 +827,14 @@ function adoptAutoStatus(st){
   if(st) autoStatus=st;
   const ns=st&&st.settings;
   if(ns){
-    autoSettings={clockIn:!!ns.autoClockIn,clockOut:!!ns.autoClockOut,skipLunch:ns.skipLunchExit!==false};
+    autoSettings=autoSettingsFrom({clockIn:!!ns.autoClockIn,clockOut:!!ns.autoClockOut,skipLunch:ns.skipLunchExit!==false,lunchStart:ns.lunchStart,lunchEnd:ns.lunchEnd});
     localStorage.setItem(AUTO_KEY,JSON.stringify(autoSettings));
     $('autoClockIn').checked=autoSettings.clockIn;
     $('autoClockOut').checked=autoSettings.clockOut;
     $('skipLunchExit').checked=autoSettings.skipLunch;
+    // 잘못된 시간을 고치는 중(안내가 떠 있음)에는 입력칸을 건드리지 않는다.
+    const editing=$('lunchError')&&!$('lunchError').hidden;
+    updateLunchInputs(!editing);
   }
   renderAuto();
 }
@@ -792,7 +843,7 @@ async function syncAutoSettings(){
   const P=plugin('GeofenceCommute');
   if(!P||typeof P.syncAutoRecordSettings!=='function'){ renderAuto(); return; }
   try {
-    const st=await P.syncAutoRecordSettings({autoClockIn:!!autoSettings.clockIn,autoClockOut:!!autoSettings.clockOut,skipLunchExit:autoSettings.skipLunch!==false});
+    const st=await P.syncAutoRecordSettings({autoClockIn:!!autoSettings.clockIn,autoClockOut:!!autoSettings.clockOut,skipLunchExit:autoSettings.skipLunch!==false,lunchStart:autoSettings.lunchStart,lunchEnd:autoSettings.lunchEnd});
     adoptAutoStatus(st);
   } catch(e){ renderAuto(); }
 }
@@ -803,14 +854,29 @@ async function refreshAutoStatus(){
   try { adoptAutoStatus(await P.getAutoRecordStatus()); } catch(e){ renderAuto(); }
 }
 function persistAutoSettings(){
-  autoSettings={clockIn:$('autoClockIn').checked,clockOut:$('autoClockOut').checked,skipLunch:$('skipLunchExit').checked};
+  const skip=$('skipLunchExit').checked;
+  const startVal=$('lunchStart').value, endVal=$('lunchEnd').value;
+  const err=skip?lunchRangeError(startVal,endVal):'';
+  autoSettings={clockIn:$('autoClockIn').checked,clockOut:$('autoClockOut').checked,skipLunch:skip,
+                lunchStart:(skip&&!err)?startVal:autoSettings.lunchStart,
+                lunchEnd:(skip&&!err)?endVal:autoSettings.lunchEnd};
   localStorage.setItem(AUTO_KEY,JSON.stringify(autoSettings));
+  if(err){
+    // 잘못된 시간은 저장하지 않고, 이전에 쓰던 시간대를 그대로 쓴다.
+    setLunchError(err+' 지금은 이전 설정('+lunchWindowText(autoSettings)+')을 그대로 써요.');
+    updateLunchInputs(false);
+  } else {
+    setLunchError('');
+    updateLunchInputs();
+  }
   renderAuto();
   syncAutoSettings();
 }
 $('autoClockIn').onchange=persistAutoSettings;
 $('autoClockOut').onchange=persistAutoSettings;
 $('skipLunchExit').onchange=persistAutoSettings;
+$('lunchStart').onchange=persistAutoSettings;
+$('lunchEnd').onchange=persistAutoSettings;
 /* 이미 기록된 시간은 절대 덮어쓰지 않는다. */
 function autoRecordDecision(evt,record){
   const r=record||{};
@@ -822,7 +888,7 @@ function autoRecordDecision(evt,record){
   if(r.actualEnd) return r.actualEnd===evt.time?'same':'skipped';
   return 'apply';
 }
-/* 점심시간대(11:30~13:30) 자동 퇴근 제외가 켜져 있으면 그 시각의 자동 퇴근은 기록하지 않는다.
+/* 점심 제외 시간대(설정한 시각)가 켜져 있으면 그 시각의 자동 퇴근은 기록하지 않는다.
    위젯에서 직접 누른 [퇴근 찍기]는 사용자의 명시적 기록이므로 이 규칙을 적용하지 않는다. */
 function lunchSkipsAutoOut(evt){
   return autoSettings.skipLunch!==false && !!evt && evt.type==='out' && isLunchTime(evt.time);
@@ -1149,12 +1215,12 @@ async function drainPending(){
 /* ---------- 초기화 ---------- */
 const n0=new Date();$('fromDate').value=`${n0.getFullYear()}-${pad(n0.getMonth()+1)}-01`;$('toDate').value=dkey(new Date(n0.getFullYear(),n0.getMonth()+1,0));
 fillGeofenceForm();loadDate(today());refresh();renderPerm();renderNag(null);renderForget(null);
-$('autoClockIn').checked=autoSettings.clockIn;$('autoClockOut').checked=autoSettings.clockOut;$('skipLunchExit').checked=autoSettings.skipLunch!==false;renderAuto();
+$('autoClockIn').checked=autoSettings.clockIn;$('autoClockOut').checked=autoSettings.clockOut;$('skipLunchExit').checked=autoSettings.skipLunch!==false;updateLunchInputs();renderAuto();
 $('appVersion').textContent='1.0';
 initNative();
 try { if(isNative()){ const App=plugin('App'); if(App&&App.getInfo){ App.getInfo().then(i=>{$('appVersion').textContent=`${i.version} (${i.build})`;}).catch(()=>{}); } } } catch(e) {}
 if(!isNative()&&'serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 
 /* 헤드리스 검증용 (앱 동작에는 영향 없음) */
-window.__ot={handleCommuteAction,get records(){return records},get settings(){return settings},exportRows,tsv,csv,recordsFromCsv,recordsFromJson,applyImport,importText,loadDate,showTab,dkey,today,persist,syncNag,syncForget,renderNag,renderForget,get nagStatus(){return nagStatus},get nagSettings(){return nagSettings},get forgetStatus(){return forgetStatus},applyAutoRecord,autoRecordDecision,drainAutoRecords,handleAutoRecordPush,persistAutoSettings,get autoSettings(){return autoSettings},get autoStatus(){return autoStatus},syncWidget,drainWidgetRecords,widgetPayload,cancelClockOut,updateCancelOut,isLunchTime,lunchSkipsAutoOut};
+window.__ot={handleCommuteAction,get records(){return records},get settings(){return settings},exportRows,tsv,csv,recordsFromCsv,recordsFromJson,applyImport,importText,loadDate,showTab,dkey,today,persist,syncNag,syncForget,renderNag,renderForget,get nagStatus(){return nagStatus},get nagSettings(){return nagSettings},get forgetStatus(){return forgetStatus},applyAutoRecord,autoRecordDecision,drainAutoRecords,handleAutoRecordPush,persistAutoSettings,get autoSettings(){return autoSettings},get autoStatus(){return autoStatus},syncWidget,drainWidgetRecords,widgetPayload,cancelClockOut,updateCancelOut,isLunchTime,lunchSkipsAutoOut,lunchRangeError,lunchWindowText,lunchBounds};
 </script></body></html>

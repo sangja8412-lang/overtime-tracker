@@ -393,8 +393,8 @@ final class CommuteGeofenceManager: NSObject, CLLocationManagerDelegate {
         let now = Date()
         let settings = CommuteAutoRecordStore.settings
         let today = CommuteNagPlanner.dayKey(now)
-        // 점심시간대(11:30~13:30)에는 반경을 벗어나도 '퇴근'으로 보지 않는다(설정에서 끄면 예전처럼).
-        let lunchSkip = settings.skipLunchExit && CommuteLunchWindow.contains(now)
+        // 점심 제외 시간대(설정한 시작~종료, 기본 11:30~13:30)에는 반경을 벗어나도 '퇴근'으로 보지 않는다(설정에서 끄면 예전처럼).
+        let lunchSkip = settings.skipLunchExit && CommuteLunchWindow.contains(now, settings: settings)
         // 퇴근 독촉: 사무실에 있으면 출근으로 보고 예약하고, 반경을 벗어나면 오늘 독촉은 끈다.
         updateNagState(inside: inside, witnessedExit: witnessedExit, at: now, lunchSkip: lunchSkip)
         guard isTransition else { return }
@@ -902,12 +902,21 @@ public class GeofenceCommutePlugin: CAPPlugin, CAPBridgedPlugin {
 
     // MARK: - 자동 출퇴근 기록
 
-    /// 설정 화면의 토글을 바로 `UserDefaults` 에 저장한다(앱이 꺼져 있어도 지오펜스가 읽음).
+    /// 설정 화면의 토글·점심 제외 시간대를 바로 `UserDefaults` 에 저장한다(앱이 꺼져 있어도 지오펜스가 읽음).
     @objc func syncAutoRecordSettings(_ call: CAPPluginCall) {
         var settings = CommuteAutoRecordStore.settings
         if let value = call.getBool("autoClockIn") { settings.autoClockIn = value }
         if let value = call.getBool("autoClockOut") { settings.autoClockOut = value }
         if let value = call.getBool("skipLunchExit") { settings.skipLunchExit = value }
+        // 점심 시작·종료는 두 값이 모두 유효한(HH:MM, 시작 < 종료) 경우에만 바꾼다.
+        if let start = call.getString("lunchStart"),
+           let end = call.getString("lunchEnd"),
+           let startMinutes = CommuteLunchWindow.minutes(from: start),
+           let endMinutes = CommuteLunchWindow.minutes(from: end),
+           startMinutes < endMinutes {
+            settings.lunchStart = CommuteLunchWindow.text(startMinutes)
+            settings.lunchEnd = CommuteLunchWindow.text(endMinutes)
+        }
         CommuteAutoRecordStore.settings = settings
         call.resolve(CommuteAutoRecordStore.status())
     }
