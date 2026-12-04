@@ -23,4 +23,11 @@ end
 
 post_install do |installer|
   assertDeploymentTarget(installer)
+  # Xcode 27 의 iOS SDK 는 deployment target 15.0 미만을 지원하지 않는다.
+  # Capacitor 플러그인 podspec 이 14.0 을 선언해도 Pods 타깃이 15.0 으로 빌드되게 맞춘다.
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+    end
+  end
 end
