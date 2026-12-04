@@ -5,5 +5,10 @@
   "ios": {
     "contentInset": "always",
     "backgroundColor": "#f0e6d5"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
   }
 }

@@ -172,9 +172,9 @@ def static_checks():
 
     cm = read('codemagic.yaml')
     pbx = read('ios/App/App.xcodeproj/project.pbxproj')
-    check('codemagic: 빌드 번호 11 고정', 'APP_BUILD_NUMBER: "11"' in cm and '$BUILD" != "11"' in cm)
+    check('codemagic: 빌드 번호 12 고정', 'APP_BUILD_NUMBER: "12"' in cm and '$BUILD" != "12"' in cm)
     check('Xcode: CURRENT_PROJECT_VERSION = 11 (앱·위젯)',
-          pbx.count('CURRENT_PROJECT_VERSION = 11;') == 4 and 'CURRENT_PROJECT_VERSION = 10;' not in pbx)
+          pbx.count('CURRENT_PROJECT_VERSION = 12;') == 4 and 'CURRENT_PROJECT_VERSION = 10;' not in pbx)
 
     readme = read('README.md')
     check('README: 두 기능 문서화', '퇴근 취소' in readme and '11:30~13:30' in readme)
@@ -256,7 +256,7 @@ FAKE = r"""
   window.Capacitor = {
     isNativePlatform: () => true,
     getPlatform: () => 'ios',
-    Plugins: { GeofenceCommute, Filesystem: {}, Share: {}, App: { getInfo: () => Promise.resolve({ version: '1.0', build: '11' }) } },
+    Plugins: { GeofenceCommute, Filesystem: {}, Share: {}, App: { getInfo: () => Promise.resolve({ version: '1.0', build: '12' }) } },
     registerPlugin: () => GeofenceCommute,
     isPluginAvailable: () => true,
     convertFileSrc: (u) => u,
@@ -306,7 +306,9 @@ def headless():
             check('퇴근 취소: 버튼이 사라짐', not page.is_visible('#cancelOutBtn'))
             check('퇴근 취소: 안내 문구', '퇴근 기록을 취소했어요' in page.inner_text('#feedback'),
                   page.inner_text('#feedback'))
-            check('퇴근 취소: 일별 카드 퇴근 —', page.inner_text('#dailyOut') == '—')
+            # 1.0 (12): 퇴근을 취소하면 다시 '근무 중'이므로 카드에는 '진행 중'으로 보인다.
+            check('퇴근 취소: 일별 카드 퇴근 진행 중', page.inner_text('#dailyOut') == '진행 중',
+                  page.inner_text('#dailyOut'))
             nag = page.evaluate("window.__calls.filter(c=>c[0]==='syncCommuteNag').pop()")
             check('퇴근 취소: 네이티브에 clockOut 빈 값 전달', bool(nag and nag[1]['clockOut'] == ''),
                   json.dumps(nag[1], ensure_ascii=False) if nag else 'none')

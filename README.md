@@ -60,8 +60,9 @@ npx cap sync ios      # www → ios/App/App/public, 플러그인/Podfile 갱신
 
 ## 데이터
 
-출퇴근 기록은 `localStorage`(`ot.local.records`), 기본 시간은 `ot.local.settings`, 회사 위치는 `ot.geofence.v1` + iOS `UserDefaults`에 저장됩니다.
-서버·유료 지도 API를 쓰지 않습니다.
+출퇴근 기록은 `localStorage`(`ot.local.records`), 기본 시간은 `ot.local.settings`, 회사 위치는 `ot.geofence.v1` + iOS `UserDefaults`, 야근 환산 기준은 `ot.pay.v1` 에 저장됩니다.
+유료 지도 API는 쓰지 않습니다. **1.0 (12)** 부터 메인 화면의 「지금 야근 중인 사람」 카운터만 Firebase Realtime Database(무료 Spark, `overtime-live`)를 씁니다.
+그때 서버로 보내는 값은 기기별 익명 ID 아래 `{working: true|false, date, ts}` 뿐이고, **출퇴근 시각·회사 위치·메모·이름은 보내지 않습니다**. 로컬 개발 서버(127.0.0.1)에서는 실제 카운터에 쓰지 않습니다.
 
 ## 퇴근 독촉 알림
 
@@ -151,9 +152,28 @@ npx cap sync ios      # www → ios/App/App/public, 플러그인/Podfile 갱신
 - 오늘 야근 독촉을 끄거나 퇴근 깜빡 알림 3회를 예약하지도 않습니다(점심 외출이 저녁 알림을 꺼 버리지 않도록). 반경에 다시 들어오면 평소처럼 동작합니다. 출근 기록이 아직 없을 때의 자동 출근은 그대로 적용됩니다.
 - 위젯에서 직접 누른 [퇴근 찍기]는 사용자의 명시적 기록이라 이 시간대에도 그대로 기록됩니다.
 
+## 지금 야근 중인 사람 (1.0 빌드 12)
+
+메인 화면 맨 위에 「지금 야근 중인 사람 N명」 카드가 있고, 숫자는 실제 서버 집계입니다(가짜 숫자 없음).
+
+- Firebase Realtime Database `overtime-live` (`https://overtime-live-201df-default-rtdb.asia-southeast1.firebasedatabase.app`), 로그인 없음, 무료 Spark.
+- 앱은 기록이 바뀔 때·앱을 열 때·20초마다 `live/{기기ID}` 에 `{working, date, ts}` 를 씁니다. `working` 은 "오늘 출근 기록이 있고 퇴근 기록은 아직 없음" 입니다.
+- 카운터는 `working === true && date === 오늘` 인 기기 수를 셉니다. 어제 기록이나 퇴근한 기기는 빠집니다. 연결이 실패하면 숫자를 꾸며내지 않고 `—` 와 "연결 안 됨" 을 보여 줍니다.
+- **🔥 야근 동지 응원하기**: `cheers/{오늘}/{기기ID}` 에 한 번만 씁니다(기기·날짜당 1회). 버튼 아래 숫자는 오늘 응원한 기기 수입니다.
+- 보안 규칙: `live` 읽기 공개 · 기기별 쓰기, `cheers` 날짜별 읽기 · 기기별 쓰기, 형식(불리언/날짜 문자열/숫자) 검증에 실패하면 거부. 그 밖의 경로는 거부.
+- iOS 에서는 `capacitor.config.json` 의 `CapacitorHttp.enabled` 로 fetch 가 네이티브로 나가 CORS·ATS 영향을 받지 않습니다(9초 제한).
+
+## 오늘의 야근 영수증 · 치킨/커피 환산 (1.0 빌드 12)
+
+- 설정 탭 → **야근 영수증 · 환산 기준**: 시급/월급(월 209시간으로 시급 환산), 야근 배율(1.0·1.5·2.0배, 기본 1.5), 치킨 한 마리(기본 20,000원), 아메리카노 한 잔(기본 4,500원), 메인 환산 끄기. 바꾸면 즉시 저장·반영됩니다.
+- 메인 히어로 아래에 `오늘 96,375원어치 · 🍗 치킨 4.8마리 · ☕ 아메리카노 21.4잔` 이 실시간으로 보입니다. 퇴근 전이면 지금 시각까지 쌓인 초과근무로 계산합니다(저장은 하지 않음).
+- **🧾 오늘 야근 영수증 뽑기**: 감열지 영수증(톱니 테두리·모노스페이스·바코드) 모달. 날짜·출근·퇴근·정규 퇴근·초과근무·시간당 단가·오늘의 환산·치킨/커피·위트 한 줄(20개 중 날짜·분 기준 고정)이 들어갑니다.
+- **이미지로 저장 · 공유**: 1080px Canvas PNG 를 만듭니다. iOS 는 `@capacitor/filesystem`(CACHE) + `@capacitor/share` 공유 시트, 웹은 `navigator.share({files})` → 안 되면 다운로드.
+
 ## 검증
 
 ```bash
+python3 tests/verify-12.py               # 라이브 카운터·치킨/커피 환산·영수증 PNG (헤드리스)
 python3 tests/verify-native-config.py    # 정적 구성 검사 (UIScene manifest·SceneDelegate 포함)
 python3 tests/verify-cancel-lunch.py     # 퇴근 취소 버튼 + 점심시간대 자동 퇴근 제외 (헤드리스)
 python3 tests/verify-lunch-setting.py    # 점심 제외 시작·종료 설정·검증·네이티브 동기화 (헤드리스)

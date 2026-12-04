@@ -187,9 +187,9 @@ def main():
           and "clockOut:r.actualEnd||''" in html)
 
     cm = read('codemagic.yaml')
-    check('codemagic: 빌드 번호 11 고정', 'APP_BUILD_NUMBER: "11"' in cm and '$BUILD" != "11"' in cm)
+    check('codemagic: 빌드 번호 12 고정', 'APP_BUILD_NUMBER: "12"' in cm and '$BUILD" != "12"' in cm)
     pbx = read('ios/App/App.xcodeproj/project.pbxproj')
-    check('Xcode: CURRENT_PROJECT_VERSION = 11 (앱·위젯)', pbx.count('CURRENT_PROJECT_VERSION = 11;') >= 2
+    check('Xcode: CURRENT_PROJECT_VERSION = 11 (앱·위젯)', pbx.count('CURRENT_PROJECT_VERSION = 12;') >= 2
           and 'CURRENT_PROJECT_VERSION = 9;' not in pbx)
     check('Xcode: MARKETING_VERSION = 1.0 (앱·위젯)', pbx.count('MARKETING_VERSION = 1.0;') >= 2)
 
@@ -284,7 +284,12 @@ def main():
                   page.evaluate("window.__calls.filter(c=>c[0]==='syncCommuteNag').length") >= 1)
 
             # 출근 기록 후 설정 탭에서 깜빡 카드 확인
+            # (실행 시각이 18:10 이후면 '지금 출근'이 회사를 나선 시각보다 늦어져
+            #  저장 검증에 걸리므로, 출근 시각을 08:30 으로 고정해 시각과 무관하게 만든다)
             page.click('#quickStart')
+            page.wait_for_timeout(300)
+            page.fill('#startTime', '08:30')
+            page.click('#saveBtn')
             page.wait_for_timeout(300)
             page.click('#settingsTab')
             page.wait_for_timeout(300)

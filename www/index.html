@@ -1,6 +1,7 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2a2118"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><title>퇴근했니?</title>
 <style>
-body{margin:0;background:#f6efe2;color:#2a2118;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif}.wrap{max-width:720px;margin:auto;padding:14px}.card{background:#fff;border:1px solid #e8dac0;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 10px 28px rgba(17,24,39,.07)}h1{margin:0;font-size:26px}.sub,.muted{color:#6b7280;font-size:13px}.hero{background:linear-gradient(135deg,#2a2118,#374151);color:#fff;border-radius:18px;padding:16px;margin:12px 0}.big{font-size:34px;font-weight:800;margin:4px 0}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin-bottom:10px}label{display:block;color:#6b7280;font-size:12px;margin-bottom:5px}input,textarea,button{font:inherit}input,textarea{width:100%;box-sizing:border-box;border:1px solid #e8dac0;border-radius:12px;padding:11px;background:#fff}textarea{min-height:72px}button{border:0;border-radius:12px;padding:12px 14px;font-weight:700}.primary{background:#2a2118;color:#fff}.secondary{background:#eeeae0}.danger{background:#fee2e2;color:#991b1b}.quick{width:100%;font-size:18px;padding:15px;background:#2a2118;color:#fff}.btns{display:flex;gap:8px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f8f6f0;border:1px solid #e8dac0;border-radius:14px;padding:10px}.stat b{display:block;font-size:18px;margin-top:5px}.item{padding:11px 0;border-bottom:1px solid #e8dac0;display:grid;grid-template-columns:86px 1fr auto;gap:8px}.pill{display:inline-block;background:#f3f4f6;border-radius:999px;padding:4px 8px;font-size:12px;font-weight:700}.preview{white-space:pre-wrap;background:#f8f6f0;border:1px solid #e8dac0;border-radius:12px;padding:11px;font-size:12px;overflow:auto;max-height:240px}.lunch-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body{margin:0;background:#f6efe2;color:#2a2118;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif}.wrap{max-width:720px;margin:auto;padding:14px}.card{background:#fff;border:1px solid #e8dac0;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 10px 28px rgba(17,24,39,.07)}h1{margin:0;font-size:26px}.sub,.muted{color:#6b7280;font-size:13px}.hero{background:linear-gradient(135deg,#2a2118,#374151);color:#fff;border-radius:18px;padding:16px;margin:12px 0}.big{font-size:34px;font-weight:800;margin:4px 0}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin-bottom:10px}label{display:block;color:#6b7280;font-size:12px;margin-bottom:5px}input,textarea,button{font:inherit}input,textarea,select{width:100%;box-sizing:border-box;border:1px solid #e8dac0;border-radius:12px;padding:11px;background:#fff}
+select{font:inherit;font-size:16px;color:inherit;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8a6a35 50%),linear-gradient(135deg,#8a6a35 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:36px}textarea{min-height:72px}button{border:0;border-radius:12px;padding:12px 14px;font-weight:700}.primary{background:#2a2118;color:#fff}.secondary{background:#eeeae0}.danger{background:#fee2e2;color:#991b1b}.quick{width:100%;font-size:18px;padding:15px;background:#2a2118;color:#fff}.btns{display:flex;gap:8px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f8f6f0;border:1px solid #e8dac0;border-radius:14px;padding:10px}.stat b{display:block;font-size:18px;margin-top:5px}.item{padding:11px 0;border-bottom:1px solid #e8dac0;display:grid;grid-template-columns:86px 1fr auto;gap:8px}.pill{display:inline-block;background:#f3f4f6;border-radius:999px;padding:4px 8px;font-size:12px;font-weight:700}.preview{white-space:pre-wrap;background:#f8f6f0;border:1px solid #e8dac0;border-radius:12px;padding:11px;font-size:12px;overflow:auto;max-height:240px}.lunch-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:600px){.row{grid-template-columns:1fr}.item{grid-template-columns:78px 1fr}.item button{grid-column:1/-1}}
 
 .wrap{padding:24px 16px max(24px,env(safe-area-inset-bottom))}
@@ -70,6 +71,57 @@ details summary{cursor:pointer;font-weight:700;color:#432e13;font-size:14px;padd
 .hint-box{background:#f6f1e3;border:1px solid #e6d6b3;border-radius:12px;padding:11px;font-size:12px;color:#6d5837;line-height:1.5;margin-top:10px}
 .tag{display:inline-block;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:700;background:#efe5d5;color:#78541c;margin-left:6px}
 .tag[hidden]{display:none}
+
+/* ===== 1.0 (12): 야근 동지 라이브 카운터 ===== */
+.live-card{position:relative;overflow:hidden;border-radius:20px;padding:15px 17px 14px;margin:0 0 14px;color:#fff6e2;background:radial-gradient(130% 150% at 0% 0%,#6b3a16 0%,#3b2314 56%,#291a11 100%);border:1px solid #a9743a;box-shadow:0 14px 34px #4a2a101f,inset 0 0 0 1px #ffffff0f}
+.live-card::after{content:'';position:absolute;right:-50px;top:-70px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#ffb6482e,transparent 66%);pointer-events:none}
+.live-head{display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.12em;color:#ffd79a;text-transform:uppercase}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#ff8a3d;box-shadow:0 0 0 0 #ff8a3da8;animation:livePulse 1.9s infinite;flex:0 0 auto}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 #ff8a3da8}70%{box-shadow:0 0 0 11px #ff8a3d00}100%{box-shadow:0 0 0 0 #ff8a3d00}}
+.live-status{margin-left:auto;font-size:10.5px;letter-spacing:0;text-transform:none;color:#ffe9c4;opacity:.85;white-space:nowrap}
+.live-label{display:block;margin:7px 0 0;font-size:13.5px;font-weight:750;color:#ffe6bb;letter-spacing:-.01em}
+.live-main{display:flex;align-items:baseline;gap:5px;margin:1px 0 0}
+.live-main strong{font-size:clamp(42px,12.5vw,56px);line-height:1.04;font-weight:850;letter-spacing:-.05em;color:#ffd479;font-variant-numeric:tabular-nums;text-shadow:0 6px 26px #ff9a2e30}
+.live-main .live-unit{font-size:16px;font-weight:750;color:#ffe6bb}
+.live-sub{margin:4px 0 10px;font-size:12px;color:#e8c9a4;line-height:1.45}
+.cheer{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;background:#ffffff17;color:#fff3dd;border:1px solid #ffffff2b;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:750;cursor:pointer}
+.cheer b{color:#ffd479;font-variant-numeric:tabular-nums}
+.cheer:disabled{opacity:.6}
+.cheer.done{background:#ffb24a1f;border-color:#ffb24a5c}
+
+/* ===== 1.0 (12): 오늘의 환산 · 영수증 ===== */
+.convert{margin-top:9px;display:flex;flex-wrap:wrap;gap:5px;font-size:12.5px;color:#f0d69d}
+.convert span{background:#ffffff12;border:1px solid #ffffff21;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.convert b{color:#ffe4a2;font-variant-numeric:tabular-nums}
+.convert[hidden]{display:none}
+.receipt-open{width:100%;margin:0 0 15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(180deg,#fffdf6,#f6ead0);color:#4a3011;border:1px dashed #c79b52;border-radius:14px;padding:11px 12px;font-size:15px;font-weight:800;letter-spacing:-.01em;cursor:pointer;line-height:1.35}
+.receipt-open small{font-weight:650;font-size:11px;color:#8a6a35;letter-spacing:0}
+.sheet{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet-back{position:absolute;inset:0;background:#17100bd0}
+.sheet-body{position:relative;width:min(680px,100%);max-height:92vh;overflow:auto;padding:14px 14px max(16px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#2c2118,#1f1710);border-radius:22px 22px 0 0;box-shadow:0 -12px 44px #0007}
+.sheet-title{margin:2px 0 0;text-align:center;font-size:13px;font-weight:750;color:#ffd9a0;letter-spacing:.02em}
+.receipt-wrap{display:flex;justify-content:center;padding:14px 0 6px}
+.receipt-paper{position:relative;width:min(340px,90vw);background:#fdfbf3;color:#2b241b;padding:26px 20px 20px;font-family:"SFMono-Regular",Menlo,Consolas,"Courier New",monospace;font-size:12px;line-height:1.55;box-shadow:0 16px 36px #0006}
+.receipt-paper::before,.receipt-paper::after{content:'';position:absolute;left:0;right:0;height:9px;background-repeat:repeat-x;background-size:14px 9px}
+.receipt-paper::before{top:-9px;background-image:linear-gradient(135deg,#fdfbf3 50%,transparent 50%),linear-gradient(45deg,#fdfbf3 50%,transparent 50%)}
+.receipt-paper::after{bottom:-9px;background-image:linear-gradient(-135deg,#fdfbf3 50%,transparent 50%),linear-gradient(-45deg,#fdfbf3 50%,transparent 50%)}
+.r-title{text-align:center;font-size:19px;font-weight:800;letter-spacing:.16em;margin:0}
+.r-sub{text-align:center;font-size:10.5px;color:#7b6d55;margin:2px 0 0;letter-spacing:.02em}
+.r-rule{border-top:1px dashed #b3a68c;margin:9px 0}
+.r-row{display:flex;justify-content:space-between;gap:10px;margin:2px 0}
+.r-row span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.r-big{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:2px 0 1px}
+.r-big b{font-size:19px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.r-item{display:flex;justify-content:space-between;gap:8px}
+.r-note{font-size:10.5px;color:#7b6d55}
+.r-comment{text-align:center;font-size:11.5px;line-height:1.6;margin:2px 0;white-space:pre-line}
+.r-barcode{height:30px;margin:8px 0 2px;background:repeating-linear-gradient(90deg,#2b241b 0 2px,transparent 2px 4px,#2b241b 4px 5px,transparent 5px 9px);opacity:.82}
+.r-code{text-align:center;font-size:10px;letter-spacing:.22em;color:#544733}
+.sheet-actions{display:grid;gap:8px;margin:12px 0 0}
+.sheet-actions button{padding:13px}
+.sheet-hint{text-align:center;font-size:11.5px;color:#c8b393;margin:8px 0 0;line-height:1.45}
+@media(max-width:360px){.receipt-paper{font-size:11.5px;padding:22px 16px 18px}.r-title{font-size:17px}}
 </style></head><body><div class="wrap">
 <div class="app-nav" role="tablist" aria-label="근무 기록 보기">
   <button id="recordTab" role="tab" aria-selected="true" aria-controls="recordPanel">출퇴근</button>
@@ -79,6 +131,13 @@ details summary{cursor:pointer;font-weight:700;color:#432e13;font-size:14px;padd
 <div id="recordPanel" role="tabpanel" aria-labelledby="recordTab">
 <section class="card">
 <header class="brand"><h1>퇴근했니?</h1><span>출퇴근 기록</span></header>
+<section class="live-card" id="liveCard" aria-label="지금 야근 중인 사람">
+  <div class="live-head"><span class="live-dot" id="liveDot"></span><span>LIVE</span><span class="live-status" id="liveStatus">연결 중…</span></div>
+  <span class="live-label">지금 야근 중인 사람</span>
+  <div class="live-main"><strong id="liveCount">—</strong><span class="live-unit">명</span></div>
+  <p class="live-sub" id="liveSub">같은 시간, 같은 마음으로 버티는 중이에요 🦫</p>
+  <button class="cheer" id="cheerBtn" type="button"><span id="cheerLabel">🔥 야근 동지 응원하기</span> <b id="cheerCount">0</b></button>
+</section>
 <div id="actionBanner" class="action-banner" hidden role="alert">
   <h3 id="bannerTitle">알림</h3>
   <p id="bannerMsg"></p>
@@ -89,6 +148,7 @@ details summary{cursor:pointer;font-weight:700;color:#432e13;font-size:14px;padd
   <div class="muted">총 초과근무</div>
   <div id="heroOT" class="big"></div>
   <div class="split"><span>조기 출근 <b id="earlyOT"></b></span><span>퇴근 후 <b id="lateOT"></b></span></div>
+  <div class="convert" id="heroConvert" hidden></div>
 </div><img class="mascot" src="office-capybara.webp" alt="금빛 넥타이를 맨 직장인 카피바라" width="400" height="400"></div>
 <div class="quick-actions"><button class="quick" id="quickStart">지금 출근</button><button class="quick out" id="quickBtn">지금 퇴근</button></div>
 <p id="feedback" role="status"></p>
@@ -96,6 +156,7 @@ details summary{cursor:pointer;font-weight:700;color:#432e13;font-size:14px;padd
   <div class="daily-head"><strong id="selectedSummaryDate">오늘의 기록</strong></div>
   <dl><div><dt>출근</dt><dd id="dailyIn">—</dd></div><div><dt>퇴근</dt><dd id="dailyOut">—</dd></div><div><dt>초과근무</dt><dd id="dailyTotal">0분</dd></div></dl>
 </article>
+<button class="receipt-open" id="receiptBtn" type="button">🧾 오늘 야근 영수증 뽑기 <small id="receiptBtnHint">치킨·커피로 환산</small></button>
 <h2>근무 기록</h2>
 <div class="field"><label for="dateInput">날짜</label><input id="dateInput" type="date"></div>
 <div class="row"><div class="field"><label for="startTime">실제 출근</label><input id="startTime" type="time"></div><div class="field"><label for="actualEnd">실제 퇴근</label><input id="actualEnd" type="time"></div></div>
@@ -186,10 +247,44 @@ details summary{cursor:pointer;font-weight:700;color:#432e13;font-size:14px;padd
   <div class="hint-box">브라우저 웹앱(sangja8412-lang.github.io/overtime-tracker)의 <b>CSV 저장</b> 버튼으로 내려받은 파일을 아이폰 '파일' 앱에 저장한 뒤 위에서 선택하세요.</div>
 </section>
 
+<section class="card">
+  <h2>야근 영수증 · 환산 기준</h2>
+  <p class="muted" style="margin:0 0 10px;line-height:1.5">오늘 쌓인 초과근무를 <b>치킨·커피</b>로 바꿔 보여 드려요. 영수증은 이미지로 저장해 단톡방·스토리에 바로 보낼 수 있어요.</p>
+  <label class="check"><input id="moneyEnabled" type="checkbox" checked> 야근을 치킨·커피로 환산하기 (메인 · 영수증)</label>
+  <div class="row">
+    <div class="field"><label for="payMode">환산 기준</label><select id="payMode"><option value="hourly">시급</option><option value="monthly">월급</option></select></div>
+    <div class="field"><label for="payMultiplier">야근 배율</label><select id="payMultiplier"><option value="1">1.0배</option><option value="1.5">1.5배</option><option value="2">2.0배</option></select></div>
+  </div>
+  <div class="row">
+    <div class="field"><label for="hourlyWage">시급 (원)</label><input id="hourlyWage" type="number" inputmode="numeric" min="0" step="100" value="15000"></div>
+    <div class="field"><label for="monthlyPay">월급 (원)</label><input id="monthlyPay" type="number" inputmode="numeric" min="0" step="10000" value="3500000"></div>
+  </div>
+  <p class="muted" id="payHint" style="margin:0 0 8px;line-height:1.45">직접 입력한 기준으로 계산해요. 월급은 월 209시간(주 40시간)으로 나눠 시급을 구해요.</p>
+  <div class="row">
+    <div class="field"><label for="chickenPrice">치킨 한 마리 (원)</label><input id="chickenPrice" type="number" inputmode="numeric" min="0" step="500" value="20000"></div>
+    <div class="field"><label for="coffeePrice">아메리카노 한 잔 (원)</label><input id="coffeePrice" type="number" inputmode="numeric" min="0" step="100" value="4500"></div>
+  </div>
+  <div class="hint-box" id="payPreview">—</div>
+  <div class="btns" style="margin-top:10px"><button class="secondary" id="savePay">환산 기준 저장</button><button class="secondary" id="resetPay">기본값으로</button></div>
+</section>
+
 <section class="card"><h2>기본 시간</h2><div class="row"><div class="field"><label>기본 정규 출근시간</label><input id="defaultStart" type="time"></div><div class="field"><label>기본 정규 퇴근시간</label><input id="defaultEnd" type="time"></div></div><button class="secondary" id="saveSettings">설정 저장</button></section>
 
-<section class="card"><h2>앱 정보</h2><p class="muted" style="margin:0;line-height:1.6">퇴근했니? iOS <span id="appVersion">1.0</span><br>모든 출퇴근 기록과 회사 위치는 이 기기(앱 저장 공간)에만 저장됩니다. 서버·지도 API를 쓰지 않습니다.</p></section>
+<section class="card"><h2>앱 정보</h2><p class="muted" style="margin:0;line-height:1.6">퇴근했니? iOS <span id="appVersion">1.0</span><br>출퇴근 기록·메모·회사 위치는 이 기기에만 저장됩니다. 메인 화면의 <b>지금 야근 중인 사람</b> 카운터를 위해서만 기기별 익명 ID와 ‘근무 중/아님’ 상태·날짜를 서버(Firebase)에 보내며, 출퇴근 시각·위치·메모는 보내지 않아요.</p></section>
 </section>
+</div>
+
+<div class="sheet" id="receiptSheet" hidden>
+  <div class="sheet-back" id="receiptBack"></div>
+  <div class="sheet-body" role="dialog" aria-modal="true" aria-label="오늘의 야근 영수증">
+    <p class="sheet-title">오늘의 야근 영수증</p>
+    <div class="receipt-wrap"><div class="receipt-paper" id="receiptPaper" aria-live="polite"></div></div>
+    <div class="sheet-actions">
+      <button class="primary" id="receiptShare" type="button">이미지로 저장 · 공유</button>
+      <button class="secondary" id="receiptClose" type="button">닫기</button>
+    </div>
+    <p class="sheet-hint" id="receiptHint">단톡방·인스타 스토리에 바로 보낼 수 있어요. 저장이 안 되면 화면을 캡처해 주세요.</p>
+  </div>
 </div>
 
 <script>
@@ -257,16 +352,22 @@ function loadDate(k) {
 }
 function hero() {
   const d = new Date((dateInput.value || today()) + 'T00:00:00');
-  const {early,late} = overtime(formRecord());
+  // 오늘 근무 중(퇴근 전)이면 지금까지 쌓인 초과근무를 실시간으로 보여 준다.
+  const savedToday = records[today()];
+  const openToday = (dateInput.value || today()) === today() && savedToday && savedToday.startTime
+    && !savedToday.actualEnd && !actualEnd.value;
+  const live = openToday ? liveToday() : null;
+  const {early,late} = live ? {early: live.early, late: live.late} : overtime(formRecord());
   $('heroDate').textContent = new Intl.DateTimeFormat('ko-KR',{dateStyle:'full'}).format(d);
   $('heroOT').textContent = fmt(early + late);
   $('earlyOT').textContent = fmt(early);
   $('lateOT').textContent = fmt(late);
   $('selectedSummaryDate').textContent = dkey(d) === today() ? '오늘의 근무 기록' : new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'short'}).format(d);
   $('dailyIn').textContent = startTime.value || '—';
-  $('dailyOut').textContent = actualEnd.value || '—';
+  $('dailyOut').textContent = actualEnd.value || (live ? '진행 중' : '—');
   $('dailyTotal').textContent = compactDuration(early + late);
   updateCancelOut();
+  if (typeof updateConversion === 'function') updateConversion();
 }
 /* 선택한 날짜에 퇴근 시간이 있을 때만 [퇴근 취소]를 보여 준다(전체 삭제와 구분). */
 function updateCancelOut(){
@@ -448,6 +549,7 @@ function persist(message) {
   save();
   refresh();
   syncNag();
+  pushLiveState();
   feedback.textContent=message;
   if (pendingAction) {
     hideBanner();
@@ -469,7 +571,7 @@ function quickRecord(input,label) {
 $('quickStart').onclick=()=>quickRecord(startTime,'출근');
 $('quickBtn').onclick=()=>quickRecord(actualEnd,'퇴근');
 $('saveBtn').onclick=()=>persist('기록을 저장했어요.');
-$('deleteBtn').onclick=()=>{const k=dateInput.value;if(records[k]&&confirm('삭제할까요?')){delete records[k];save();loadDate(k);refresh();syncNag();}};
+$('deleteBtn').onclick=()=>{const k=dateInput.value;if(records[k]&&confirm('삭제할까요?')){delete records[k];save();loadDate(k);refresh();syncNag();pushLiveState();}};
 /* 퇴근 취소: 퇴근 시간(actualEnd)만 지우고 출근 시간·메모·정규 시간은 그대로 둔다. */
 function cancelClockOut(){
   const k=dateInput.value||today();
@@ -490,6 +592,7 @@ function cancelClockOut(){
   refresh();
   syncNag();
   syncForget();
+  pushLiveState();
   $('feedback').textContent=removedRecord
     ? `${label} 퇴근 기록을 취소했어요. 남은 기록이 없어 날짜 기록도 비웠어요.`
     : `${label} 퇴근 기록을 취소했어요. 출근 기록은 그대로 남아 있어요.`;
@@ -923,6 +1026,7 @@ function finishAutoRecords(applied){
   refresh();
   autoFeedback(applied[applied.length-1]);
   syncNag();
+  pushLiveState();
 }
 async function drainAutoRecords(){
   if(!isNative()) return;
@@ -999,6 +1103,468 @@ async function drainWidgetRecords(){
   if(ack.length&&typeof P.ackWidgetRecords==='function'){ try{ await P.ackWidgetRecords({ids:ack}); }catch(e){} }
   syncWidget();
 }
+
+/* =====================================================================
+   1.0 (12) — 오늘의 야근 영수증 · 치킨/커피 환산
+   ===================================================================== */
+const PAY_KEY='ot.pay.v1';
+const PAY_DEFAULTS={enabled:true,mode:'hourly',hourly:15000,monthly:3500000,multiplier:1.5,chicken:20000,coffee:4500};
+const MONTHLY_HOURS=209; // 주 40시간 기준 월 소정근로시간
+const won=n=>Number(n||0).toLocaleString('ko-KR')+'원';
+function numOr(v,fallback,min,max){
+  const n=Number(String(v??'').replace(/[^\d.]/g,''));
+  if(!isFinite(n)||n<min) return fallback;
+  return Math.min(n,max);
+}
+function payFrom(raw){
+  const s=Object.assign({},PAY_DEFAULTS,raw||{});
+  s.enabled=s.enabled!==false;
+  s.mode=s.mode==='monthly'?'monthly':'hourly';
+  s.multiplier=[1,1.5,2].includes(Number(s.multiplier))?Number(s.multiplier):PAY_DEFAULTS.multiplier;
+  s.hourly=numOr(s.hourly,PAY_DEFAULTS.hourly,0,10000000);
+  s.monthly=numOr(s.monthly,PAY_DEFAULTS.monthly,0,100000000);
+  s.chicken=numOr(s.chicken,PAY_DEFAULTS.chicken,0,1000000);
+  s.coffee=numOr(s.coffee,PAY_DEFAULTS.coffee,0,1000000);
+  return s;
+}
+let paySettings=payFrom(JSON.parse(localStorage.getItem(PAY_KEY)||'{}'));
+function baseHourly(s){ s=s||paySettings; return s.mode==='monthly'?s.monthly/MONTHLY_HOURS:s.hourly; }
+function paidRate(s){ return baseHourly(s)*(Number((s||paySettings).multiplier)||1); }
+/* minutes → 오늘의 환산(원·치킨·커피) */
+function conversionFor(minutes,s){
+  s=s||paySettings;
+  const m=Math.max(0,Math.round(minutes||0));
+  const pay=Math.round(m/60*paidRate(s));
+  return {minutes:m,pay,rate:Math.round(paidRate(s)),chickens:s.chicken>0?pay/s.chicken:0,coffees:s.coffee>0?pay/s.coffee:0};
+}
+/* 오늘 기록이 아직 퇴근 전이면 지금 시각까지를 초과근무로 계산한다(저장은 하지 않음). */
+function liveToday(){
+  const k=today(), r=records[k];
+  if(!r||!r.startTime) return {minutes:0,early:0,late:0,open:false,record:null,nowTime:''};
+  const now=new Date(), nowTime=pad(now.getHours())+':'+pad(now.getMinutes());
+  const open=!r.actualEnd;
+  const rec=Object.assign({regularStart:r.regularStart||settings.startTime,regularEnd:r.regularEnd||settings.regularEnd},r,{actualEnd:open?nowTime:r.actualEnd});
+  const {early,late}=overtime(rec);
+  return {minutes:early+late,early,late,open,record:rec,nowTime:open?nowTime:r.actualEnd};
+}
+function updateConversion(){
+  const box=$('heroConvert'), hint=$('receiptBtnHint');
+  if(!box) return;
+  const {minutes,open}=liveToday();
+  if(hint) hint.textContent=paySettings.enabled===false?'초과근무만 적힌 영수증':(paySettings.mode==='monthly'?'월급 기준 환산':'시급 기준 환산');
+  if(paySettings.enabled===false){ box.hidden=true; box.innerHTML=''; return; }
+  const c=conversionFor(minutes);
+  box.hidden=false;
+  box.innerHTML= minutes
+    ? `<span>오늘 <b>${won(c.pay)}</b>어치</span><span>🍗 치킨 <b>${c.chickens.toFixed(1)}</b>마리</span><span>☕ 아메리카노 <b>${c.coffees.toFixed(1)}</b>잔</span>`+(open?'<span>⏱ 실시간</span>':'')
+    : '<span>🌙 오늘 야근 0분 — 아직은 치킨 0.0마리</span>';
+  const preview=$('payPreview');
+  if(preview&&!$('settingsPanel').hidden) renderPayPreview();
+}
+function updatePayDisabled(){
+  const monthly=$('payMode').value==='monthly';
+  $('hourlyWage').disabled=monthly;
+  $('monthlyPay').disabled=!monthly;
+}
+function renderPayPreview(){
+  const s=paySettings;
+  const c=conversionFor(liveToday().minutes,s);
+  const base=Math.round(baseHourly(s));
+  $('payPreview').innerHTML=`시간당 <b>${won(Math.round(paidRate(s)))}</b> <span class="muted">(${s.mode==='monthly'?'월급 '+won(s.monthly)+' ÷ '+MONTHLY_HOURS+'시간':'시급 '+won(s.hourly)} × ${s.multiplier}배)</span><br>지금 기준 → ${c.minutes?fmt(c.minutes):'0분'} · <b>${won(c.pay)}</b> · 🍗 ${c.chickens.toFixed(1)}마리 · ☕ ${c.coffees.toFixed(1)}잔`;
+  if(s.mode==='monthly') $('payHint').textContent=`월급 ${won(s.monthly)} ÷ ${MONTHLY_HOURS}시간 = 시급 ${won(base)} 으로 계산해요.`;
+  else $('payHint').textContent='직접 입력한 시급에 야근 배율을 곱해 계산해요.';
+}
+function renderPayForm(){
+  if(!$('payMode')) return;
+  $('moneyEnabled').checked=paySettings.enabled!==false;
+  $('payMode').value=paySettings.mode;
+  $('payMultiplier').value=String(paySettings.multiplier);
+  $('hourlyWage').value=paySettings.hourly;
+  $('monthlyPay').value=paySettings.monthly;
+  $('chickenPrice').value=paySettings.chicken;
+  $('coffeePrice').value=paySettings.coffee;
+  updatePayDisabled();
+  renderPayPreview();
+}
+function readPayForm(){
+  return {
+    enabled:$('moneyEnabled').checked,
+    mode:$('payMode').value==='monthly'?'monthly':'hourly',
+    multiplier:Number($('payMultiplier').value)||1,
+    hourly:numOr($('hourlyWage').value,PAY_DEFAULTS.hourly,0,10000000),
+    monthly:numOr($('monthlyPay').value,PAY_DEFAULTS.monthly,0,100000000),
+    chicken:numOr($('chickenPrice').value,PAY_DEFAULTS.chicken,0,1000000),
+    coffee:numOr($('coffeePrice').value,PAY_DEFAULTS.coffee,0,1000000)
+  };
+}
+function applyPay(quiet){
+  paySettings=payFrom(readPayForm());
+  localStorage.setItem(PAY_KEY,JSON.stringify(paySettings));
+  renderPayForm();
+  updateConversion();
+  if(!quiet){
+    $('feedback').textContent='환산 기준을 저장했어요. 이제 오늘 야근이 치킨·커피로 보여요.';
+    scrollTo({top:0,behavior:'smooth'});
+  }
+}
+['payMode','payMultiplier','moneyEnabled'].forEach(id=>{ const el=$(id); if(el) el.onchange=()=>applyPay(true); });
+['hourlyWage','monthlyPay','chickenPrice','coffeePrice'].forEach(id=>{ const el=$(id); if(el) el.onchange=()=>applyPay(true); });
+if($('savePay')) $('savePay').onclick=()=>applyPay(false);
+if($('resetPay')) $('resetPay').onclick=()=>{
+  paySettings=payFrom(PAY_DEFAULTS);
+  localStorage.setItem(PAY_KEY,JSON.stringify(paySettings));
+  renderPayForm(); updateConversion();
+  $('feedback').textContent='환산 기준을 기본값(시급 15,000원 ×1.5 · 치킨 20,000원 · 커피 4,500원)으로 돌렸어요.';
+};
+
+/* ---------- 영수증 문구·모달 ---------- */
+const RECEIPT_COMMENTS=[
+ '오늘도 수고했어요.\n이 영수증은 세금계산서가 아닙니다.',
+ '야근은 사라져도 이 영수증은 남습니다.',
+ '치킨은 기다려 줍니다. 오늘도 고생했어요.',
+ '이 정도면 치킨 한 마리는 거저 먹었네요.',
+ '몸값이 오르는 중입니다. 지금은 치킨 기준으로요.',
+ '내일은 정시 퇴근으로 결제되길 바랍니다.',
+ '카드 결제 대신 야근으로 결제했습니다.',
+ '이 영수증은 자랑용입니다. 환불은 안 됩니다.',
+ '야근 1시간은 치킨의 일부입니다.',
+ '오늘의 야근도 맛있게 익었습니다.',
+ '동지들이 보고 있어요. 조금만 더 버텨요.',
+ '커피 몇 잔이면 이 밤이 조금 짧아질지도요.',
+ '영수증을 뽑는 순간까지가 야근입니다.',
+ '일한 만큼은 정확히 계산해 두었어요.',
+ '다음엔 치킨이 먼저 도착하길 바랍니다.',
+ '퇴근 기록 하나로 오늘의 야근이 증명됩니다.',
+ '이 맛에 야근합니다. (아마도)',
+ '오늘 밤의 단가는 치킨 한 마리입니다.',
+ '수고한 만큼은 숫자로 남겨 두세요.',
+ '야근도 기록하면 자산이 됩니다.'
+];
+function receiptComment(seed){
+  let h=0; const s=String(seed||'');
+  for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0;
+  return RECEIPT_COMMENTS[h%RECEIPT_COMMENTS.length];
+}
+let lastReceipt=null;
+function receiptSnapshot(){
+  const k=today();
+  const t=liveToday();
+  if(!t.record) return {empty:true,key:k};
+  const c=conversionFor(t.minutes);
+  const d=new Date(k+'T00:00:00');
+  const code=k.replace(/-/g,'')+' '+String(t.minutes).padStart(4,'0');
+  return {
+    empty:false,key:k,
+    date:`${k} (${'일월화수목금토'[d.getDay()]})`,
+    dateLong:new Intl.DateTimeFormat('ko-KR',{dateStyle:'full'}).format(d),
+    clockIn:t.record.startTime,clockOut:t.record.actualEnd,open:t.open,
+    regularStart:t.record.regularStart,regularEnd:t.record.regularEnd,
+    early:t.early,late:t.late,minutes:t.minutes,c,code,
+    comment:receiptComment(k+'|'+t.minutes),
+    pay:paySettings.enabled!==false
+  };
+}
+function renderReceipt(){
+  const d=receiptSnapshot();
+  lastReceipt=d;
+  const paper=$('receiptPaper');
+  if(d.empty){
+    paper.innerHTML='<p class="r-title">퇴근했니?</p><p class="r-sub">YAGUN RECEIPT</p><div class="r-rule"></div>'
+      +'<p class="r-comment">오늘 출근 기록이 없어요.\n[지금 출근]을 누르고 다시 뽑아 주세요.</p>'
+      +'<div class="r-rule"></div><p class="r-note" style="text-align:center">기록은 이 기기에만 · 퇴근했니?</p>';
+    $('receiptShare').hidden=true;
+    return d;
+  }
+  $('receiptShare').hidden=false;
+  const rows=[];
+  const row=(a,b)=>rows.push(`<div class="r-row"><span>${a}</span><span>${b}</span></div>`);
+  row('날짜',d.date);
+  row('출근',d.clockIn);
+  row('퇴근',d.clockOut+(d.open?' <span class="r-note">진행 중</span>':''));
+  row('정규 퇴근',d.regularEnd);
+  const payBlock=d.pay?`
+    <div class="r-row"><span>시간당</span><span>${won(d.c.rate)}</span></div>
+    <div class="r-big"><span>오늘의 환산</span><b>${won(d.c.pay)}</b></div>
+    <div class="r-item"><span>🍗 치킨</span><span>${d.c.chickens.toFixed(1)}마리</span></div>
+    <div class="r-item"><span>☕ 아메리카노</span><span>${d.c.coffees.toFixed(1)}잔</span></div>`
+    : '<p class="r-note" style="text-align:center;margin:4px 0">환산 꺼짐 · 설정에서 켤 수 있어요</p>';
+  paper.innerHTML=`
+    <p class="r-title">퇴근했니?</p>
+    <p class="r-sub">YAGUN RECEIPT · 야근 영수증</p>
+    <div class="r-rule"></div>
+    ${rows.join('')}
+    <div class="r-rule"></div>
+    <div class="r-big"><span>초과근무</span><b>${fmt(d.minutes)}</b></div>
+    <div class="r-note">조기 출근 ${fmt(d.early)} · 퇴근 후 ${fmt(d.late)}</div>
+    <div class="r-rule"></div>
+    ${payBlock}
+    <div class="r-rule"></div>
+    <p class="r-comment">${d.comment}</p>
+    <div class="r-rule"></div>
+    <div class="r-barcode" aria-hidden="true"></div>
+    <p class="r-code">${d.code}</p>
+    <p class="r-note" style="text-align:center;margin:6px 0 0">기록은 이 기기에만 · 퇴근했니?</p>`;
+  return d;
+}
+function openReceipt(){
+  const d=renderReceipt();
+  $('receiptSheet').hidden=false;
+  document.body.style.overflow='hidden';
+  if(d.empty) $('receiptHint').textContent='오늘 출근 기록이 생기면 영수증을 뽑을 수 있어요.';
+  else $('receiptHint').textContent='단톡방·인스타 스토리에 바로 보낼 수 있어요. 저장이 안 되면 화면을 캡처해 주세요.';
+  $('receiptClose').focus({preventScroll:true});
+  return d;
+}
+function closeReceipt(){
+  $('receiptSheet').hidden=true;
+  document.body.style.overflow='';
+}
+if($('receiptBtn')) $('receiptBtn').onclick=openReceipt;
+if($('receiptClose')) $('receiptClose').onclick=closeReceipt;
+if($('receiptBack')) $('receiptBack').onclick=closeReceipt;
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('receiptSheet').hidden) closeReceipt(); });
+
+/* 감열지 영수증을 1080px PNG로 그린다(웹·iOS 공통). */
+function buildReceiptCanvas(){
+  const d=(lastReceipt&&!lastReceipt.empty)?lastReceipt:receiptSnapshot();
+  const W=1080, PAPER_X=96, PAPER_W=W-PAPER_X*2, PAD=56;
+  const mono='"SFMono-Regular",Menlo,Consolas,"Courier New",monospace';
+  const sans='"Helvetica Neue",Arial,"Apple SD Gothic Neo",sans-serif';
+  const ops=[]; let y=0;
+  const push=(h,draw)=>{ if(draw) ops.push({y:y+h,h,draw}); y+=h; };
+  const line=(x1,y1,x2,y2)=>(c)=>{ c.strokeStyle='#b3a68c'; c.lineWidth=2; c.setLineDash([7,6]); c.beginPath(); c.moveTo(x1,y1); c.lineTo(x2,y2); c.stroke(); c.setLineDash([]); };
+  const center=(text,size,font,color)=>(c)=>{ c.fillStyle=color||'#2b241b'; c.font=font||`800 ${size}px ${sans}`; c.textAlign='center'; c.fillText(text,W/2,0); };
+  const row=(a,b,size)=>(c)=>{ c.fillStyle='#2b241b'; c.font=`${size||26}px ${mono}`; c.textAlign='left'; c.fillText(a,PAD,0); c.textAlign='right'; c.fillText(b,PAPER_W-PAD,0); };
+  push(110);
+  push(60,(c)=>{ c.font=`800 52px ${sans}`; c.fillStyle='#221b13'; c.textAlign='center'; c.fillText('퇴근했니?',W/2,0); });
+  push(34,(c)=>{ c.font=`22px ${mono}`; c.fillStyle='#7b6d55'; c.textAlign='center'; c.fillText('YAGUN RECEIPT · 야근 영수증',W/2,0); });
+  push(28);
+  push(24,line(PAD,0,PAPER_W-PAD,0));
+  push(44);
+  if(d.empty){
+    push(60,(c)=>{ c.font=`700 28px ${sans}`; c.fillStyle='#2b241b'; c.textAlign='center'; c.fillText('오늘 출근 기록이 없어요.',W/2,0); });
+    push(46,(c)=>{ c.font=`24px ${sans}`; c.fillStyle='#7b6d55'; c.textAlign='center'; c.fillText('[지금 출근]을 누르고 다시 뽑아 주세요.',W/2,0); });
+  } else {
+    push(40,row('날짜',d.date));
+    push(38,row('출근',d.clockIn));
+    push(38,row('퇴근',d.clockOut+(d.open?' (진행 중)':'')));
+    push(38,row('정규 퇴근',d.regularEnd));
+    push(30);
+    push(24,line(PAD,0,PAPER_W-PAD,0));
+    push(60,(c)=>{ c.font=`700 26px ${sans}`; c.fillStyle='#2b241b'; c.textAlign='left'; c.fillText('초과근무',PAD,0); c.textAlign='right'; c.font=`800 46px ${sans}`; c.fillText(fmt(d.minutes),PAPER_W-PAD,0); });
+    push(36,(c)=>{ c.font=`22px ${sans}`; c.fillStyle='#7b6d55'; c.textAlign='left'; c.fillText(`조기 출근 ${fmt(d.early)} · 퇴근 후 ${fmt(d.late)}`,PAD,0); });
+    push(28);
+    push(24,line(PAD,0,PAPER_W-PAD,0));
+    push(48);
+    if(d.pay){
+      push(38,row('시간당',won(d.c.rate)));
+      push(64,(c)=>{ c.font=`700 26px ${sans}`; c.fillStyle='#2b241b'; c.textAlign='left'; c.fillText('오늘의 환산',PAD,0); c.textAlign='right'; c.font=`800 50px ${sans}`; c.fillText(won(d.c.pay),PAPER_W-PAD,0); });
+      push(42,(c)=>{ c.font=`26px ${sans}`; c.fillStyle='#2b241b'; c.textAlign='left'; c.fillText('🍗 치킨',PAD,0); c.textAlign='right'; c.fillText(`${d.c.chickens.toFixed(1)}마리`,PAPER_W-PAD,0); });
+      push(42,(c)=>{ c.font=`26px ${sans}`; c.fillStyle='#2b241b'; c.textAlign='left'; c.fillText('☕ 아메리카노',PAD,0); c.textAlign='right'; c.fillText(`${d.c.coffees.toFixed(1)}잔`,PAPER_W-PAD,0); });
+    } else {
+      push(40,(c)=>{ c.font=`24px ${sans}`; c.fillStyle='#7b6d55'; c.textAlign='center'; c.fillText('환산 꺼짐 · 설정에서 켤 수 있어요',W/2,0); });
+    }
+    push(30);
+    push(24,line(PAD,0,PAPER_W-PAD,0));
+    push(50);
+    d.comment.split('\n').forEach((t,i)=>push(38,(c)=>{ c.font=`24px ${sans}`; c.fillStyle='#3a3023'; c.textAlign='center'; c.fillText(t,W/2,0); }));
+    push(30);
+    push(24,line(PAD,0,PAPER_W-PAD,0));
+    push(56);
+    push(56,(c)=>{ c.fillStyle='#2b241b'; let x=PAD; const end=PAPER_W-PAD; const widths=[3,1,2,1,4,1,2,3,1,1,2,4,1,2,1,3,2,1,4,1];
+      let i=0; while(x<end){ const w=widths[i++%widths.length]*2; c.fillRect(x,-56,Math.min(w,end-x),56); x+=w+4; } });
+    push(38,(c)=>{ c.font=`20px ${mono}`; c.fillStyle='#544733'; c.textAlign='center'; c.fillText(d.code,W/2,0); });
+  }
+  push(30,(c)=>{ c.font=`20px ${sans}`; c.fillStyle='#8a7c63'; c.textAlign='center'; c.fillText('기록은 이 기기에만 · 퇴근했니?',W/2,0); });
+  push(40);
+  const H=Math.ceil(y)+40;
+  const top=54, teeth=18;
+  const canvas=document.createElement('canvas');
+  canvas.width=W; canvas.height=H+top*2;
+  const c=canvas.getContext('2d');
+  c.fillStyle='#efe4d2'; c.fillRect(0,0,canvas.width,canvas.height);
+  // 종이 + 톱니 테두리
+  c.fillStyle='#fdfbf3'; c.fillRect(PAPER_X,top+teeth,PAPER_W,H);
+  const tooth=24;
+  c.beginPath();
+  for(let x=0;x<PAPER_W;x+=tooth){ c.moveTo(PAPER_X+x,top+teeth); c.lineTo(PAPER_X+Math.min(x+tooth/2,PAPER_W),top); c.lineTo(PAPER_X+Math.min(x+tooth,PAPER_W),top+teeth); }
+  c.closePath(); c.fill();
+  c.beginPath();
+  for(let x=0;x<PAPER_W;x+=tooth){ c.moveTo(PAPER_X+x,top+teeth+H); c.lineTo(PAPER_X+Math.min(x+tooth/2,PAPER_W),top+teeth+H+teeth); c.lineTo(PAPER_X+Math.min(x+tooth,PAPER_W),top+teeth+H); }
+  c.closePath(); c.fill();
+  for(const op of ops){
+    c.save(); c.translate(0,top+teeth+op.y); op.draw(c); c.restore();
+  }
+  return canvas;
+}
+function receiptFileName(){ const n=new Date(); return `야근영수증-${n.getFullYear()}${pad(n.getMonth()+1)}${pad(n.getDate())}-${pad(n.getHours())}${pad(n.getMinutes())}.png`; }
+async function shareReceipt(){
+  const d=(lastReceipt&&!lastReceipt.empty)?lastReceipt:receiptSnapshot();
+  if(d.empty){ $('receiptHint').textContent='오늘 출근 기록이 없어서 보낼 영수증이 없어요.'; return false; }
+  const canvas=buildReceiptCanvas();
+  const name=receiptFileName();
+  $('receiptHint').textContent='영수증 이미지를 준비했어요…';
+  if(isNative()){
+    const F=plugin('Filesystem'), S=plugin('Share');
+    if(F&&S){
+      try{
+        const data=canvas.toDataURL('image/png').split(',')[1];
+        const res=await F.writeFile({path:name,data,directory:'CACHE'});
+        const uri=res.uri||(await F.getUri({path:name,directory:'CACHE'})).uri;
+        await S.share({title:'야근 영수증',url:uri,dialogTitle:'저장 또는 보내기'});
+        $('receiptHint').textContent='공유 창에서 저장하거나 보낼 곳을 골라 주세요.';
+        return true;
+      }catch(e){
+        $('receiptHint').textContent='공유하지 못했어요: '+(e&&e.message?e.message:e);
+        return false;
+      }
+    }
+  }
+  const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
+  try{
+    const file=new File([blob],name,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'야근 영수증',text:'오늘의 야근 영수증'});
+      $('receiptHint').textContent='공유 창에서 저장하거나 보낼 곳을 골라 주세요.';
+      return true;
+    }
+  }catch(e){}
+  try{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download=name; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    $('receiptHint').textContent='이미지를 저장했어요. 사진 앱·파일에서 확인해 보세요.';
+    return true;
+  }catch(e){
+    $('receiptHint').textContent='이미지를 저장하지 못했어요. 화면을 캡처해 보내 주세요.';
+    return false;
+  }
+}
+if($('receiptShare')) $('receiptShare').onclick=()=>shareReceipt();
+
+/* =====================================================================
+   1.0 (12) — 지금 야근 중인 사람 (Firebase Realtime Database, 로그인 없음)
+   기기별 익명 ID 아래 '근무 중/아님 + 날짜'만 저장한다. 시각·위치·메모는 보내지 않는다.
+   ===================================================================== */
+const LIVE_REMOTE='https://overtime-live-201df-default-rtdb.asia-southeast1.firebasedatabase.app';
+/* 로컬 개발·검증 서버(127.0.0.1·localhost, http)에서는 실제 카운터에 쓰지 않는다.
+   아이폰 앱은 capacitor://localhost, 웹은 https://…github.io 라서 그대로 동작한다.
+   검증 스크립트는 window.__otLiveBase 로 시험용 주소를 넣어 쓴다. */
+const LIVE_BASE=(()=>{
+  if(typeof location==='undefined') return LIVE_REMOTE;
+  const local=['localhost','127.0.0.1','0.0.0.0','::1'].includes(location.hostname)&&/^https?:$/.test(location.protocol);
+  return local?'':LIVE_REMOTE;
+})();
+function liveBase(){ return typeof window.__otLiveBase==='string'?window.__otLiveBase:LIVE_BASE; }
+const LIVE_ID_KEY='ot.liveId.v1';
+const LIVE_POLL_MS=20000;
+let live={status:'idle',count:0,cheers:0,cheered:false,updatedAt:0,error:null};
+function liveId(){
+  try{
+    let id=localStorage.getItem(LIVE_ID_KEY);
+    if(!id){
+      id=(window.crypto&&crypto.randomUUID?crypto.randomUUID():'d'+Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/-/g,'').slice(0,24);
+      localStorage.setItem(LIVE_ID_KEY,id);
+    }
+    return id;
+  }catch(e){ return 'anon'; }
+}
+function liveWorking(){ const r=records[today()]; return !!(r&&r.startTime&&!r.actualEnd); }
+async function liveFetch(path,opt){
+  const base=liveBase();
+  if(!base) throw new Error('카운터 주소 없음');
+  const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+  const timer=ctrl?setTimeout(()=>ctrl.abort(),8000):null;
+  /* iOS 는 CapacitorHttp 가 fetch를 네이티브로 보내므로 CORS·ATS 영향을 받지 않는다.
+     네이티브 쪽이 signal을 무시해도 멈추지 않도록 시간 제한을 한 번 더 건다. */
+  let guard=null;
+  const deadline=new Promise((_,reject)=>{ guard=setTimeout(()=>reject(new Error('시간 초과')),9000); });
+  try{
+    const res=await Promise.race([
+      fetch(base+path,Object.assign({cache:'no-store'},opt||{},ctrl?{signal:ctrl.signal}:{})),
+      deadline
+    ]);
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const text=await Promise.race([res.text(),deadline]);
+    return text?JSON.parse(text):null;
+  } finally { if(timer) clearTimeout(timer); if(guard) clearTimeout(guard); }
+}
+async function syncLiveState(){
+  if(!liveBase()) return false;
+  try{
+    await liveFetch(`/live/${liveId()}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({working:liveWorking(),date:today(),ts:Date.now()})});
+    return true;
+  }catch(e){ live.status='offline'; live.error=e.message; renderLive(); return false; }
+}
+async function refreshLive(){
+  if(!liveBase()){ renderLive(); return; }
+  try{
+    const day=today();
+    const [board,cheers]=await Promise.all([liveFetch('/live.json'),liveFetch(`/cheers/${day}.json`)]);
+    let n=0;
+    if(board&&typeof board==='object'){
+      for(const v of Object.values(board)){
+        if(v&&v.working===true&&v.date===day) n++;
+      }
+    }
+    live.count=n;
+    live.cheers=cheers&&typeof cheers==='object'?Object.keys(cheers).length:0;
+    live.cheered=!!(cheers&&typeof cheers==='object'&&cheers[liveId()]);
+    live.status='ok'; live.error=null; live.updatedAt=Date.now();
+  }catch(e){ live.status='offline'; live.error=e.message; }
+  renderLive();
+}
+function renderLive(){
+  const cnt=$('liveCount'), st=$('liveStatus'), sub=$('liveSub'), dot=$('liveDot'), btn=$('cheerBtn'), label=$('cheerLabel'), cc=$('cheerCount');
+  if(!cnt) return;
+  if(live.status==='ok'){
+    cnt.textContent=String(live.count);
+    st.textContent='실시간';
+    if(dot) dot.style.background='#ff8a3d';
+  } else if(!liveBase()){
+    st.textContent='미리보기';
+    if(dot) dot.style.background='#8b7a63';
+    cnt.textContent='—';
+  } else if(live.status==='offline'){
+    st.textContent='연결 안 됨';
+    if(dot) dot.style.background='#8b7a63';
+    if(!live.updatedAt) cnt.textContent='—';
+  } else {
+    st.textContent='연결 중…';
+  }
+  const working=liveWorking();
+  if(!liveBase()) sub.textContent='아이폰 앱에서 같은 시간 야근 중인 사람 수가 실시간으로 보여요.';
+  else if(live.status==='offline') sub.textContent='카운터에 연결하지 못했어요. 잠시 뒤 다시 시도할게요.';
+  else if(live.count===0) sub.textContent='아직 아무도 없어요. 오늘의 첫 동지가 되어 보세요 🦫';
+  else if(live.count===1) sub.textContent=working?'지금은 나 혼자 버티는 중이에요. 그래도 잘하고 있어요 🦫':'지금 한 명이 같은 시간을 버티고 있어요 🦫';
+  else sub.textContent=`${live.count}명이 같은 시간을 버티고 있어요. 혼자가 아니에요 🦫`;
+  if(cc) cc.textContent=String(live.cheers||0);
+  if(btn){
+    btn.classList.toggle('done',!!live.cheered);
+    btn.disabled=live.status==='offline';
+  }
+  if(label) label.textContent=live.cheered?'오늘 응원 보냄':'🔥 야근 동지 응원하기';
+}
+async function sendCheer(){
+  if(live.cheered){ $('feedback').textContent='오늘은 이미 응원을 보냈어요. 내일 또 만나요 🔥'; return false; }
+  const btn=$('cheerBtn');
+  if(btn) btn.disabled=true;
+  if(!liveBase()){ $('feedback').textContent='카운터에 연결할 수 없어요. 잠시 뒤 다시 시도해 주세요.'; if(btn) btn.disabled=false; return false; }
+  try{
+    await liveFetch(`/cheers/${today()}/${liveId()}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:String(Date.now())});
+    live.cheered=true; live.cheers=Math.max(1,live.cheers+1);
+    renderLive();
+    $('feedback').textContent=`🔥 야근 동지에게 응원을 보냈어요. 오늘 ${live.cheers}명이 응원했어요.`;
+    return true;
+  }catch(e){
+    $('feedback').textContent='응원을 보내지 못했어요. 연결을 확인하고 다시 눌러 주세요.';
+    return false;
+  } finally { if(btn) btn.disabled=live.status==='offline'; }
+}
+if($('cheerBtn')) $('cheerBtn').onclick=()=>sendCheer();
+/* 기록이 바뀌면 서버 상태도 바로 갱신하고 목록을 다시 읽는다. */
+function pushLiveState(){ syncLiveState().then(()=>refreshLive()); }
+setInterval(()=>{ if(document.visibilityState==='visible'){ refreshLive(); updateConversion(); } },LIVE_POLL_MS);
 
 /* ---------- 설정: 퇴근 독촉 알림 (1시간마다 총 4회, 매일 다른 문구) ---------- */
 const NAG_KEY='ot.nag.v1';
@@ -1201,6 +1767,8 @@ document.addEventListener('visibilitychange',async()=>{
   syncForget();
   refreshAutoStatus();
   syncWidget();
+  updateConversion();
+  refreshLive();
 });
 async function drainPending(){
   if(!isNative()) return;
@@ -1215,6 +1783,8 @@ async function drainPending(){
 /* ---------- 초기화 ---------- */
 const n0=new Date();$('fromDate').value=`${n0.getFullYear()}-${pad(n0.getMonth()+1)}-01`;$('toDate').value=dkey(new Date(n0.getFullYear(),n0.getMonth()+1,0));
 fillGeofenceForm();loadDate(today());refresh();renderPerm();renderNag(null);renderForget(null);
+renderPayForm();updateConversion();renderLive();
+syncLiveState().then(()=>refreshLive());
 $('autoClockIn').checked=autoSettings.clockIn;$('autoClockOut').checked=autoSettings.clockOut;$('skipLunchExit').checked=autoSettings.skipLunch!==false;updateLunchInputs();renderAuto();
 $('appVersion').textContent='1.0';
 initNative();
@@ -1222,5 +1792,8 @@ try { if(isNative()){ const App=plugin('App'); if(App&&App.getInfo){ App.getInfo
 if(!isNative()&&'serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 
 /* 헤드리스 검증용 (앱 동작에는 영향 없음) */
-window.__ot={handleCommuteAction,get records(){return records},get settings(){return settings},exportRows,tsv,csv,recordsFromCsv,recordsFromJson,applyImport,importText,loadDate,showTab,dkey,today,persist,syncNag,syncForget,renderNag,renderForget,get nagStatus(){return nagStatus},get nagSettings(){return nagSettings},get forgetStatus(){return forgetStatus},applyAutoRecord,autoRecordDecision,drainAutoRecords,handleAutoRecordPush,persistAutoSettings,get autoSettings(){return autoSettings},get autoStatus(){return autoStatus},syncWidget,drainWidgetRecords,widgetPayload,cancelClockOut,updateCancelOut,isLunchTime,lunchSkipsAutoOut,lunchRangeError,lunchWindowText,lunchBounds};
+window.__ot={handleCommuteAction,get records(){return records},get settings(){return settings},exportRows,tsv,csv,recordsFromCsv,recordsFromJson,applyImport,importText,loadDate,showTab,dkey,today,persist,syncNag,syncForget,renderNag,renderForget,get nagStatus(){return nagStatus},get nagSettings(){return nagSettings},get forgetStatus(){return forgetStatus},applyAutoRecord,autoRecordDecision,drainAutoRecords,handleAutoRecordPush,persistAutoSettings,get autoSettings(){return autoSettings},get autoStatus(){return autoStatus},syncWidget,drainWidgetRecords,widgetPayload,cancelClockOut,updateCancelOut,isLunchTime,lunchSkipsAutoOut,lunchRangeError,lunchWindowText,lunchBounds,
+  liveToday,conversionFor,updateConversion,renderPayForm,applyPay,readPayForm,baseHourly,paidRate,get paySettings(){return paySettings},renderPayPreview,
+  receiptSnapshot,renderReceipt,openReceipt,closeReceipt,buildReceiptCanvas,shareReceipt,receiptComment,
+  get live(){return live},liveId,liveWorking,syncLiveState,refreshLive,renderLive,sendCheer,pushLiveState};
 </script></body></html>
