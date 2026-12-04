@@ -6,7 +6,7 @@
     켜졌/꺼졌을 때의 판단, 퇴근 취소 후 출근·메모 유지와 초과근무 재계산
  B. 정적 검사: 웹(퇴근 취소 버튼·힌트, 점심 토글 기본 켜짐, 네이티브 동기화 payload),
     네이티브(CommuteLunchWindow·skipLunchExit 저장/디코딩·지오펜스 이탈 분기·독촉/깜빡 미예약),
-    codemagic/Xcode 빌드 번호 9
+    codemagic/Xcode 빌드 번호 10
  C. 헤드리스 Chromium + 가짜 네이티브:
     - 퇴근 기록이 있을 때만 [퇴근 취소]가 보이고, 누르면 퇴근만 지우고 출근·메모는 유지
     - 퇴근 취소가 네이티브(clockOut '')·위젯(App Group) 상태까지 갱신
@@ -171,9 +171,9 @@ def static_checks():
 
     cm = read('codemagic.yaml')
     pbx = read('ios/App/App.xcodeproj/project.pbxproj')
-    check('codemagic: 빌드 번호 9 고정', 'APP_BUILD_NUMBER: "9"' in cm and '$BUILD" != "9"' in cm)
-    check('Xcode: CURRENT_PROJECT_VERSION = 9 (앱·위젯)',
-          pbx.count('CURRENT_PROJECT_VERSION = 9;') == 4 and 'CURRENT_PROJECT_VERSION = 8;' not in pbx)
+    check('codemagic: 빌드 번호 10 고정', 'APP_BUILD_NUMBER: "10"' in cm and '$BUILD" != "10"' in cm)
+    check('Xcode: CURRENT_PROJECT_VERSION = 10 (앱·위젯)',
+          pbx.count('CURRENT_PROJECT_VERSION = 10;') == 4 and 'CURRENT_PROJECT_VERSION = 9;' not in pbx)
 
     readme = read('README.md')
     check('README: 두 기능 문서화', '퇴근 취소' in readme and '11:30~13:30' in readme)
@@ -255,7 +255,7 @@ FAKE = r"""
   window.Capacitor = {
     isNativePlatform: () => true,
     getPlatform: () => 'ios',
-    Plugins: { GeofenceCommute, Filesystem: {}, Share: {}, App: { getInfo: () => Promise.resolve({ version: '1.0', build: '9' }) } },
+    Plugins: { GeofenceCommute, Filesystem: {}, Share: {}, App: { getInfo: () => Promise.resolve({ version: '1.0', build: '10' }) } },
     registerPlugin: () => GeofenceCommute,
     isPluginAvailable: () => true,
     convertFileSrc: (u) => u,

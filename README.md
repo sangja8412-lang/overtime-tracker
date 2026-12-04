@@ -125,6 +125,14 @@ npx cap sync ios      # www → ios/App/App/public, 플러그인/Podfile 갱신
 - 퇴근 확인·야근 독촉·기록 깜빡 알림은 카테고리 `COMMUTE_OUT` → **[퇴근 찍기]** [기록하기] [나중에]
 - [출근 찍기]/[퇴근 찍기] 는 백그라운드 액션(`options: []`)이라 **앱을 열지 않고** 알림 시각으로 기록됩니다(이미 있으면 그대로 두고 안내만). 퇴근이면 남은 야근 독촉·기록 깜빡 알림을 즉시 취소하고 위젯도 새로 고칩니다.
 
+## UIScene 라이프사이클 (1.0 빌드 10 · iOS 27 필수)
+
+빌드 9 는 **앱이 열리지 않는 크래시**가 있었습니다. 코드 문제가 아니라 빌드 도구 문제였습니다.
+
+- **원인**: 빌드 9 는 Codemagic 기본 Xcode 가 27.2 로 올라간 뒤 **iOS 27 SDK** 로 빌드됐는데, 애플은 *“iOS 27 부터 최신 SDK 로 빌드한 UIKit 앱은 UIScene 라이프사이클을 채택하지 않으면 실행되지 않는다”* 고 정했습니다. 옛 `AppDelegate` 방식(창을 스토리보드가 만드는 구조)이라 앱을 열자마자 `EXC_BREAKPOINT (SIGTRAP)` / `UIKitCore ___UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption_block_invoke` 로 죽었습니다(App Store Connect 크래시 피드백으로 확인).
+- **수정**: `Info.plist` 에 `UIApplicationSceneManifest`("Default Configuration", `$(PRODUCT_MODULE_NAME).SceneDelegate`)를 넣고 `UIMainStoryboardFile` 을 뺐습니다. `AppDelegate.swift` 에 `SceneDelegate`(창 + `CAPBridgeViewController`)와 `application(_:configurationForConnecting:options:)` 를 추가했고, 새 파일을 만들지 않아 Xcode 프로젝트 파일 수정은 없습니다.
+- **백그라운드 실행 대비**: UIScene 에서는 지오펜스 이벤트로 앱이 백그라운드 실행될 때 씬(웹뷰)이 만들어지지 않습니다. 그래서 플러그인에 공개 진입점 `CommuteBootstrap.start()`(알림 델리게이트 + 위치 감시 복구 + 독촉·깜빡 예약)를 두고 `didFinishLaunchingWithOptions` 에서 부릅니다. `restoreMonitoring()` 은 이미 감시 중이면 다시 걸지 않도록 멱등으로 바꿨습니다.
+
 ## 퇴근 취소 (1.0 빌드 9)
 
 근무 기록 탭의 **[기록 저장]** 옆에 `퇴근 취소` 버튼이 생겼습니다. 선택한 날짜에 퇴근 시간이 있을 때만 보입니다.
@@ -145,6 +153,7 @@ npx cap sync ios      # www → ios/App/App/public, 플러그인/Podfile 갱신
 ## 검증
 
 ```bash
+python3 tests/verify-native-config.py    # 정적 구성 검사 (UIScene manifest·SceneDelegate 포함)
 python3 tests/verify-cancel-lunch.py     # 퇴근 취소 버튼 + 점심시간대(11:30~13:30) 자동 퇴근 제외 (헤드리스)
 python3 tests/verify-widget.py           # 위젯 저장소 규칙·App Group·알림 액션·웹 동기화 (헤드리스)
 python3 tests/verify-autorecord.py   # 자동 출퇴근 기록 규칙·대기 큐·웹 연동 (헤드리스)

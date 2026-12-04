@@ -263,6 +263,12 @@ final class CommuteGeofenceManager: NSObject, CLLocationManagerDelegate {
 
     func restoreMonitoring() {
         guard let geofence = CommuteStore.geofence else { return }
+        // 이미 감시 중이면 다시 걸지 않는다(앱 시작 때 부트스트랩과 플러그인 load() 가 겹쳐도 안전).
+        if isMonitoringRegion() {
+            monitoring = true
+            enableBackgroundUpdatesIfAllowed()
+            return
+        }
         startMonitoring(geofence)
         // Keep monitoring "started" even before the first determination arrives.
         monitoring = !locationManager.monitoredRegions.isEmpty
@@ -546,6 +552,25 @@ final class CommuteGeofenceManager: NSObject, CLLocationManagerDelegate {
             }
         }
         CommuteStore.recordNotification(type: type, at: date)
+    }
+}
+
+// MARK: - 앱 시작 부트스트랩 (씬·웹뷰보다 먼저)
+
+/// 앱 프로세스가 뜨는 즉시 위치 감시와 알림 예약을 되살린다.
+///
+/// UIScene 라이프사이클에서는 지오펜스 이벤트로 앱이 백그라운드에서 다시 실행될 때
+/// 씬이 연결되지 않아 웹뷰(=플러그인 `load()`)가 만들어지지 않는다.
+/// 그 상태에서도 `CLLocationManager` 가 진입/이탈 델리게이트를 받으려면
+/// `AppDelegate.application(_:didFinishLaunchingWithOptions:)` 에서 감시를 걸어 두어야 한다.
+public enum CommuteBootstrap {
+    public static func start() {
+        // 알림 델리게이트는 웹뷰보다 먼저 설치되어야 탭이 유실되지 않는다.
+        CommuteNotificationHandler.shared.start()
+        CommuteGeofenceManager.shared.restoreMonitoring()
+        // 오늘 남은 야근 독촉·기록 깜빡 알림을 상태에 맞춰 다시 맞춘다(여러 번 불러도 같다).
+        CommuteNagScheduler.refresh()
+        CommuteForgetScheduler.refresh()
     }
 }
 

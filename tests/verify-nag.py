@@ -8,7 +8,7 @@
  C. 예약 규칙: 정규 퇴근 +1~+4시간, 이미 지난 회차·자정 이후 회차는 제외,
     출근이 늦으면 남은 회차만 — Swift 계산식과 같은 순수 함수로 검증
  D. 정적 검사: 플러그인 메서드/예약·취소 API/알림 payload/지오펜스 연동,
-    웹 화면(설정 카드·syncCommuteNag 호출 지점), 빌드 번호 9
+    웹 화면(설정 카드·syncCommuteNag 호출 지점), 빌드 번호 10
  E. 헤드리스 Chromium + 가짜 네이티브: 웹이 오늘 기록을 넘겨 예약을 맞추는지,
     독촉 알림을 누르면 지금 시각으로 퇴근 칸이 채워지는지
 
@@ -170,10 +170,10 @@ def main():
     check('웹: 독촉 탭은 지금 시각으로 프리필', 'isNag?new Date():toPayloadTime(payload)' in html)
 
     cm = read('codemagic.yaml')
-    check('codemagic: 빌드 번호 9 고정', 'APP_BUILD_NUMBER: "9"' in cm and 'APP_BUILD_NUMBER:-' in cm)
+    check('codemagic: 빌드 번호 10 고정', 'APP_BUILD_NUMBER: "10"' in cm and 'APP_BUILD_NUMBER:-' in cm)
     pbx = read('ios/App/App.xcodeproj/project.pbxproj')
-    check('Xcode: CURRENT_PROJECT_VERSION = 9 (앱·위젯)', pbx.count('CURRENT_PROJECT_VERSION = 9;') >= 2
-          and 'CURRENT_PROJECT_VERSION = 8;' not in pbx)
+    check('Xcode: CURRENT_PROJECT_VERSION = 10 (앱·위젯)', pbx.count('CURRENT_PROJECT_VERSION = 10;') >= 2
+          and 'CURRENT_PROJECT_VERSION = 9;' not in pbx)
     check('Xcode: MARKETING_VERSION = 1.0 (앱·위젯)', pbx.count('MARKETING_VERSION = 1.0;') >= 2)
 
     # ---------- E. 헤드리스 ----------

@@ -71,8 +71,33 @@ def main():
     check('반경 100~500m 범위', 'min(radius, 1000)' in swift or 'min(500' in swift)
 
     delegate = read('ios/App/App/AppDelegate.swift')
-    check('AppDelegate: 알림 delegate 조기 설치', 'CommuteNotificationHandler.shared.start()' in delegate)
+    check('AppDelegate: 알림 delegate 조기 설치',
+          'CommuteBootstrap.start()' in delegate or 'CommuteNotificationHandler.shared.start()' in delegate)
     check('AppDelegate: GeofenceCommute import', 'import GeofenceCommute' in delegate)
+
+    # --- UIScene 라이프사이클 (iOS 27 / Xcode 27 로 빌드한 앱은 필수) ------------
+    manifest = info.get('UIApplicationSceneManifest') or {}
+    configs = manifest.get('UISceneConfigurations') or {}
+    app_configs = configs.get('UIWindowSceneSessionRoleApplication') or []
+    first = app_configs[0] if app_configs else {}
+    check('Info.plist: UIApplicationSceneManifest', bool(manifest), str(list(manifest))[:80])
+    check('Info.plist: 다중 씬 아님', manifest.get('UIApplicationSupportsMultipleScenes') is False)
+    check('Info.plist: 애플리케이션 씬 구성 1개', len(app_configs) == 1, str(app_configs)[:80])
+    check('Info.plist: 씬 델리게이트 클래스',
+          first.get('UISceneDelegateClassName') == '$(PRODUCT_MODULE_NAME).SceneDelegate',
+          str(first.get('UISceneDelegateClassName')))
+    check('Info.plist: 옛 UIMainStoryboardFile 제거(씬이 창을 만들므로)', 'UIMainStoryboardFile' not in info)
+    check('AppDelegate: SceneDelegate 클래스', 'class SceneDelegate: UIResponder, UIWindowSceneDelegate' in delegate)
+    check('AppDelegate: configurationForConnecting → SceneDelegate',
+          'configurationForConnecting connectingSceneSession' in delegate
+          and 'configuration.delegateClass = SceneDelegate.self' in delegate)
+    check('SceneDelegate: 씬에 창을 붙이고 CAPBridgeViewController 표시',
+          'UIWindow(windowScene: windowScene)' in delegate and 'rootViewController = CAPBridgeViewController()' in delegate)
+    check('AppDelegate: 부트스트랩(백그라운드 실행 대비)', 'CommuteBootstrap.start()' in delegate)
+    check('플러그인: CommuteBootstrap 공개 진입점',
+          'public enum CommuteBootstrap' in swift and 'CommuteGeofenceManager.shared.restoreMonitoring()' in swift)
+    check('플러그인: restoreMonitoring 멱등(이미 감시 중이면 건너뜀)',
+          'if isMonitoringRegion() {' in swift)
 
     cm = read('codemagic.yaml')
     check('codemagic: 번들 ID', 'com.kyeore.overtimetracker' in cm)
@@ -97,6 +122,8 @@ def main():
         app_info = plistlib.load(open(os.path.join(ipa_dir, 'Payload/App.app/Info.plist'), 'rb'))
         check('IPA: 번들 ID', app_info.get('CFBundleIdentifier') == 'com.kyeore.overtimetracker')
         check('IPA: UIBackgroundModes', app_info.get('UIBackgroundModes') == ['location'])
+        check('IPA: UIApplicationSceneManifest 포함', bool(app_info.get('UIApplicationSceneManifest')),
+              str(list(app_info.get('UIApplicationSceneManifest') or {}))[:80])
         check('IPA: 버전/빌드', f"{app_info.get('CFBundleShortVersionString')} ({app_info.get('CFBundleVersion')})",
               f"{app_info.get('CFBundleShortVersionString')} ({app_info.get('CFBundleVersion')})")
         fw = os.listdir(os.path.join(ipa_dir, 'Payload/App.app/Frameworks'))
