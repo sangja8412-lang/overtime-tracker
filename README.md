@@ -170,9 +170,16 @@ npx cap sync ios      # www → ios/App/App/public, 플러그인/Podfile 갱신
 - **🧾 오늘 야근 영수증 뽑기**: 감열지 영수증(톱니 테두리·모노스페이스·바코드) 모달. 날짜·출근·퇴근·정규 퇴근·초과근무·시간당 단가·오늘의 환산·치킨/커피·위트 한 줄(20개 중 날짜·분 기준 고정)이 들어갑니다.
 - **이미지로 저장 · 공유**: 1080px Canvas PNG 를 만듭니다. iOS 는 `@capacitor/filesystem`(CACHE) + `@capacitor/share` 공유 시트, 웹은 `navigator.share({files})` → 안 되면 다운로드.
 
+## 히어로 환산 배지 레이아웃 (1.0 빌드 13)
+
+- 빌드 12 실기기 화면에서 0분 상태의 배지(`🌙 오늘 야근 0분 — 아직은 치킨 0.0마리`)가 한 줄 고정(`white-space:nowrap`)이라 히어로 왼쪽 열(폭 159~167px)을 넘어 오른쪽 카피바라 이미지 뒤로 잘려 들어갔습니다.
+- 고침: 배지 알약을 `white-space:normal`·`overflow-wrap:anywhere`·`max-width:100%` 로 줄바꿈 허용, `.convert` 와 히어로 왼쪽 열·`.split` 에 `min-width:0`(그리드 자식이 내용 폭 아래로 줄어들 수 있게), 0분 문구는 두 알약 `🌙 오늘 야근 0분` · `🍗 아직은 치킨 0마리` 로 분리했습니다.
+- 확인: `tests/verify-13.py` 가 375×667·390×844 두 뷰포트 × (기록 없음·0분·진행 중 0분·진행 중 초과근무·퇴근 완료) 다섯 상태에서 히어로 왼쪽 열의 모든 요소가 카피바라 이미지 왼쪽 경계를 넘지 않고(`겹침 0`), 가로로 잘리거나 카드가 넘치지 않는지(`scrollWidth`)를 재고 스크린샷을 남깁니다.
+
 ## 검증
 
 ```bash
+python3 tests/verify-13.py               # 히어로 배지 잘림/겹침 레이아웃 (375·390 두 폭 × 다섯 상태, 헤드리스)
 python3 tests/verify-12.py               # 라이브 카운터·치킨/커피 환산·영수증 PNG (헤드리스)
 python3 tests/verify-native-config.py    # 정적 구성 검사 (UIScene manifest·SceneDelegate 포함)
 python3 tests/verify-cancel-lunch.py     # 퇴근 취소 버튼 + 점심시간대 자동 퇴근 제외 (헤드리스)

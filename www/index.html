@@ -90,8 +90,10 @@ details summary{cursor:pointer;font-weight:700;color:#432e13;font-size:14px;padd
 .cheer.done{background:#ffb24a1f;border-color:#ffb24a5c}
 
 /* ===== 1.0 (12): 오늘의 환산 · 영수증 ===== */
-.convert{margin-top:9px;display:flex;flex-wrap:wrap;gap:5px;font-size:12.5px;color:#f0d69d}
-.convert span{background:#ffffff12;border:1px solid #ffffff21;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.convert{margin-top:9px;display:flex;flex-wrap:wrap;gap:5px;font-size:12.5px;color:#f0d69d;min-width:0}
+.convert span{background:#ffffff12;border:1px solid #ffffff21;border-radius:99px;padding:3px 9px;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;max-width:100%}
+/* 1.0 (13): 배지가 카피바라 이미지 뒤로 잘려 들어가던 문제 — 알약 줄바꿈 허용 + 열 min-width:0 */
+.hero>div:first-child,.hero .split,.hero .split span{min-width:0}
 .convert b{color:#ffe4a2;font-variant-numeric:tabular-nums}
 .convert[hidden]{display:none}
 .receipt-open{width:100%;margin:0 0 15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(180deg,#fffdf6,#f6ead0);color:#4a3011;border:1px dashed #c79b52;border-radius:14px;padding:11px 12px;font-size:15px;font-weight:800;letter-spacing:-.01em;cursor:pointer;line-height:1.35}
@@ -1157,7 +1159,7 @@ function updateConversion(){
   box.hidden=false;
   box.innerHTML= minutes
     ? `<span>오늘 <b>${won(c.pay)}</b>어치</span><span>🍗 치킨 <b>${c.chickens.toFixed(1)}</b>마리</span><span>☕ 아메리카노 <b>${c.coffees.toFixed(1)}</b>잔</span>`+(open?'<span>⏱ 실시간</span>':'')
-    : '<span>🌙 오늘 야근 0분 — 아직은 치킨 0.0마리</span>';
+    : '<span>🌙 오늘 야근 0분</span><span>🍗 아직은 치킨 0마리</span>';
   const preview=$('payPreview');
   if(preview&&!$('settingsPanel').hidden) renderPayPreview();
 }

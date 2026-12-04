@@ -172,9 +172,9 @@ def static_checks():
 
     cm = read('codemagic.yaml')
     pbx = read('ios/App/App.xcodeproj/project.pbxproj')
-    check('codemagic: 빌드 번호 12 고정', 'APP_BUILD_NUMBER: "12"' in cm and '$BUILD" != "12"' in cm)
-    check('Xcode: CURRENT_PROJECT_VERSION = 11 (앱·위젯)',
-          pbx.count('CURRENT_PROJECT_VERSION = 12;') == 4 and 'CURRENT_PROJECT_VERSION = 10;' not in pbx)
+    check('codemagic: 빌드 번호 13 고정', 'APP_BUILD_NUMBER: "13"' in cm and '$BUILD" != "13"' in cm)
+    check('Xcode: CURRENT_PROJECT_VERSION = 13 (앱·위젯)',
+          pbx.count('CURRENT_PROJECT_VERSION = 13;') == 4 and 'CURRENT_PROJECT_VERSION = 10;' not in pbx)
 
     readme = read('README.md')
     check('README: 두 기능 문서화', '퇴근 취소' in readme and '11:30~13:30' in readme)

@@ -187,9 +187,9 @@ def main():
           and "clockOut:r.actualEnd||''" in html)
 
     cm = read('codemagic.yaml')
-    check('codemagic: 빌드 번호 12 고정', 'APP_BUILD_NUMBER: "12"' in cm and '$BUILD" != "12"' in cm)
+    check('codemagic: 빌드 번호 13 고정', 'APP_BUILD_NUMBER: "13"' in cm and '$BUILD" != "13"' in cm)
     pbx = read('ios/App/App.xcodeproj/project.pbxproj')
-    check('Xcode: CURRENT_PROJECT_VERSION = 11 (앱·위젯)', pbx.count('CURRENT_PROJECT_VERSION = 12;') >= 2
+    check('Xcode: CURRENT_PROJECT_VERSION = 13 (앱·위젯)', pbx.count('CURRENT_PROJECT_VERSION = 13;') >= 2
           and 'CURRENT_PROJECT_VERSION = 9;' not in pbx)
     check('Xcode: MARKETING_VERSION = 1.0 (앱·위젯)', pbx.count('MARKETING_VERSION = 1.0;') >= 2)
 

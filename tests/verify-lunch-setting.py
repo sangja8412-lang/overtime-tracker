@@ -162,8 +162,8 @@ def static_checks():
           and 'startMinutes < endMinutes {' in swift
           and 'settings.lunchStart = CommuteLunchWindow.text(startMinutes)' in swift)
 
-    check('codemagic: 빌드 번호 12 고정', 'APP_BUILD_NUMBER: "12"' in cm and '$BUILD" != "12"' in cm)
-    check('Xcode: CURRENT_PROJECT_VERSION = 11 (앱·위젯)', pbx.count('CURRENT_PROJECT_VERSION = 12;') == 4
+    check('codemagic: 빌드 번호 13 고정', 'APP_BUILD_NUMBER: "13"' in cm and '$BUILD" != "13"' in cm)
+    check('Xcode: CURRENT_PROJECT_VERSION = 13 (앱·위젯)', pbx.count('CURRENT_PROJECT_VERSION = 13;') == 4
           and 'CURRENT_PROJECT_VERSION = 10;' not in pbx)
 
     # 기존(빌드 10) 구조 유지

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""1.0 (12) — 야근 동지 라이브 카운터 · 오늘의 야근 영수증/치킨·커피 환산 검증.
+"""1.0 (13) — 야근 동지 라이브 카운터 · 오늘의 야근 영수증/치킨·커피 환산 검증.
 
 검증 항목
  A. 순수 계산: 시급/월급 환산, 야근 배율, 치킨·커피 개수, 잘못된 입력 보정, 영수증 문구 고정성
  B. 정적 검사: 라이브 카드·영수증 모달·PNG 캔버스·공유(웹/네이티브), 서버로 보내는 값이
-    익명 상태(working·date·ts)뿐인지, 개인정보 문구, 빌드 12, 기존 기능 유지
+    익명 상태(working·date·ts)뿐인지, 개인정보 문구, 빌드 13, 기존 기능 유지
  C. 헤드리스 Chromium (Firebase 응답은 route 로 대체):
     - 카운터가 '오늘 + 근무 중'만 센다(어제·퇴근 상태 제외)
     - 응원 1회만 전송되고 횟수가 올라간다
@@ -137,8 +137,8 @@ def static_checks():
     check('UIScene 설정 유지(Info.plist)', 'UIApplicationSceneManifest' in info)
     check('최소 iOS 15.0 유지', info.get('MinimumOSVersion') == '15.0' or 'MinimumOSVersion' not in info,
           str(info.get('MinimumOSVersion')))
-    check('빌드 12 (codemagic)', 'APP_BUILD_NUMBER: "12"' in cm and '$BUILD" != "12"' in cm)
-    check('빌드 12 (Xcode 4곳)', pbx.count('CURRENT_PROJECT_VERSION = 12;') == 4)
+    check('빌드 13 (codemagic)', 'APP_BUILD_NUMBER: "13"' in cm and '$BUILD" != "13"' in cm)
+    check('빌드 13 (Xcode 4곳)', pbx.count('CURRENT_PROJECT_VERSION = 13;') == 4)
     check('마케팅 버전 1.0 유지', 'MARKETING_VERSION = 1.0;' in pbx)
 
 
@@ -298,7 +298,9 @@ def headless():
             page.wait_for_timeout(500)
             sheet = page.inner_text('#receiptPaper')
             check('영수증: 모달 열림', page.is_visible('#receiptPaper'))
-            check('영수증: 날짜·요일', TODAY in sheet and '금' in sheet, sheet[:120].replace('\n', ' | '))
+            weekday = '월화수목금토일'[datetime.strptime(TODAY, '%Y-%m-%d').weekday()]
+            check('영수증: 날짜·요일', TODAY in sheet and f'({weekday})' in sheet,
+                  sheet[:120].replace('\n', ' | '))
             check('영수증: 출근·퇴근', '08:31' in sheet and '21:47' in sheet)
             check('영수증: 초과근무 4시간 17분', '4시간 17분' in sheet)
             check('영수증: 환산 96,375원·치킨·커피', '96,375원' in sheet and '4.8마리' in sheet and '21.4잔' in sheet)
